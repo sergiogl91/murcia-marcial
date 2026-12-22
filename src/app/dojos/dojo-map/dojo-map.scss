@@ -1,0 +1,40 @@
+app-dojo-map .leaflet-container {
+  height: 22rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  font: inherit;
+  // Leaflet usa z-index muy altos y taparía los desplegables de los filtros.
+  isolation: isolate;
+}
+
+// En una sola línea también en móvil, para que no tape los marcadores del sur.
+app-dojo-map .leaflet-control-attribution {
+  font-size: 0.75rem;
+}
+
+app-dojo-map .dojo-marker button {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #b91c1c;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 50%);
+  color: #fff;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  // Leaflet desactiva los clics en los marcadores no interactivos.
+  pointer-events: auto;
+
+  &[aria-pressed='true'] {
+    background: #1f2937;
+    outline: 3px solid #1f2937;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 2px;
+  }
+}

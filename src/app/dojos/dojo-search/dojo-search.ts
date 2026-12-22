@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { MatButton } from '@angular/material/button';
 import { Router } from '@angular/router';
@@ -6,6 +6,7 @@ import { MARTIAL_ARTS, MartialArt, MUNICIPALITIES, Municipality, Weekday, WEEKDA
 import { DojoApi } from '../dojo-api';
 import { DojoCard } from '../dojo-card/dojo-card';
 import { DojoFilters } from '../dojo-filters/dojo-filters';
+import { DojoMap } from '../dojo-map/dojo-map';
 import { DojoCriteria, filterDojos } from '../filter-dojos';
 
 // Cualquiera puede escribir lo que quiera en la URL: lo que no reconocemos se ignora.
@@ -18,7 +19,7 @@ const toAge = (value: unknown): number | null =>
   typeof value === 'string' && /^\d+$/.test(value) ? Number(value) : null;
 
 @Component({
-  imports: [DojoCard, DojoFilters, MatButton],
+  imports: [DojoCard, DojoFilters, DojoMap, MatButton],
   selector: 'app-dojo-search',
   styleUrl: './dojo-search.scss',
   templateUrl: './dojo-search.html',
@@ -37,13 +38,20 @@ export class DojoSearch {
   readonly age = input<number | null, unknown>(null, { transform: toAge });
   readonly day = input<Weekday | null, unknown>(null, { transform: oneOf(WEEKDAYS) });
 
-  protected readonly results = computed(() =>
-    filterDojos(this.dojos.hasValue() ? this.dojos.value() : [], {
-      art: this.art(),
-      municipality: this.municipality(),
-      age: this.age(),
-      day: this.day(),
-    }),
+  private readonly allDojos = computed(() => (this.dojos.hasValue() ? this.dojos.value() : []));
+  private readonly criteria = computed<DojoCriteria>(() => ({
+    art: this.art(),
+    municipality: this.municipality(),
+    age: this.age(),
+    day: this.day(),
+  }));
+
+  protected readonly results = computed(() => filterDojos(this.allDojos(), this.criteria()));
+
+  protected readonly mapOpen = signal(false);
+  // El mapa ignora el municipio elegido: si no, al pulsar uno desaparecerían los demás.
+  protected readonly mapDojos = computed(() =>
+    filterDojos(this.allDojos(), { ...this.criteria(), municipality: null }),
   );
 
   protected updateUrl(changes: Partial<DojoCriteria>): void {

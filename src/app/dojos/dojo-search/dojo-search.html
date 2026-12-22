@@ -26,6 +26,33 @@
     <button matButton="filled" type="button" (click)="dojos.reload()">Reintentar</button>
   </div>
 } @else {
+  <button
+    matButton="outlined"
+    type="button"
+    [attr.aria-expanded]="mapOpen()"
+    (click)="mapOpen.set(!mapOpen())"
+  >
+    {{ mapOpen() ? 'Ocultar mapa' : 'Ver mapa' }}
+  </button>
+
+  @if (mapOpen()) {
+    <div class="map">
+      @defer (on immediate) {
+        <app-dojo-map
+          [dojos]="mapDojos()"
+          [municipality]="municipality()"
+          (municipalityChange)="updateUrl({ municipality: $event })"
+        />
+      } @loading {
+        <p>Cargando mapa…</p>
+      } @error {
+        <p role="alert">
+          No hemos podido cargar el mapa. Puedes elegir el municipio en los filtros.
+        </p>
+      }
+    </div>
+  }
+
   <ul>
     @for (dojo of results(); track dojo.id) {
       <li><app-dojo-card [dojo]="dojo" /></li>

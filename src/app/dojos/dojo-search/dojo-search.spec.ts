@@ -111,6 +111,38 @@ describe('DojoSearch', () => {
     expect(await accessibilityErrors(page)).toEqual([]);
   });
 
+  it('el mapa cuenta los dojos de cada municipio y filtra al pulsar', async () => {
+    const { page, router, stable, status } = await open('/?art=Judo');
+    expect(page.querySelector('app-dojo-map')).toBeNull();
+
+    const button = (text: string) =>
+      [...page.querySelectorAll('button')].find((b) => b.textContent?.trim() === text)!;
+    button('Ver mapa').click();
+    await vi.waitFor(() => expect(page.querySelector('.dojo-marker')).not.toBeNull());
+    await stable();
+
+    const judoDojos = dojos.filter((dojo) => dojo.classes.some((c) => c.art === 'Judo'));
+    const inCartagena = judoDojos.filter((dojo) => dojo.municipality === 'Cartagena').length;
+    const markers = () =>
+      [...page.querySelectorAll<HTMLButtonElement>('.dojo-marker button')].filter((b) => !b.hidden);
+    const total = () => markers().reduce((sum, b) => sum + Number(b.textContent), 0);
+    const cartagena = () => markers().find((b) => b.title === 'Cartagena')!;
+    expect(total()).toBe(judoDojos.length);
+    expect(await accessibilityErrors(page)).toEqual([]);
+
+    cartagena().click();
+    await stable();
+    expect(router.url).toBe('/?art=Judo&municipality=Cartagena');
+    expect(status()).toBe(`${inCartagena} ${inCartagena === 1 ? 'dojo' : 'dojos'}`);
+    expect(cartagena().ariaPressed).toBe('true');
+    // Los demás municipios siguen en el mapa para poder cambiar.
+    expect(total()).toBe(judoDojos.length);
+
+    cartagena().click();
+    await stable();
+    expect(router.url).toBe('/?art=Judo');
+  });
+
   it('abre la ficha de un dojo y vuelve con los mismos filtros', async () => {
     const { harness, page, router, http, stable } = await open('/?art=Judo&day=Lunes');
 

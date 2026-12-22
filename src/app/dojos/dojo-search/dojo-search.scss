@@ -1,8 +1,14 @@
+.map {
+  // Reserva el hueco para que el listado no salte cuando llega el mapa.
+  min-height: 22rem;
+  margin-top: 1rem;
+}
+
 ul {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
   gap: 1rem;
-  margin: 0;
+  margin: 1rem 0 0;
   padding: 0;
   list-style: none;
 }
