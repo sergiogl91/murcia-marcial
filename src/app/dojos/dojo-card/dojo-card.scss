@@ -86,16 +86,14 @@ p {
     place-items: center;
     width: 1.75rem;
     height: 1.75rem;
-    border: 1px solid var(--color-border);
     border-radius: 50%;
     color: var(--color-text-muted);
     font-size: 0.8125rem;
   }
 
   .active {
-    border-color: var(--color-primary);
-    background: var(--color-primary);
-    color: var(--color-surface);
+    background: var(--color-surface-soft);
+    color: var(--color-primary);
     font-weight: 700;
   }
 }
