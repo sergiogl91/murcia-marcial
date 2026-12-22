@@ -14,8 +14,6 @@ import * as leaflet from 'leaflet';
 import { Dojo, MUNICIPALITIES, Municipality } from '../dojo';
 import { MUNICIPALITY_LOCATIONS } from './municipality-locations';
 
-const REGION_CENTER: leaflet.LatLngTuple = [37.95, -1.35];
-const REGION_ZOOM = 8;
 const MARKER_SIZE = 32;
 
 @Component({
@@ -48,12 +46,15 @@ export class DojoMap {
 
   private createMap(): leaflet.Map {
     const map = leaflet.map(this.container().nativeElement, {
-      center: REGION_CENTER,
-      zoom: REGION_ZOOM,
       // Con la rueda se quiere bajar por la página, no hacer zoom sin querer.
       scrollWheelZoom: false,
       zoomControl: false,
     });
+    // Se ve la región entera, tenga el mapa el tamaño que tenga.
+    map.fitBounds(
+      Object.values(MUNICIPALITY_LOCATIONS).map(({ coordinates }) => coordinates),
+      { padding: [MARKER_SIZE, MARKER_SIZE] },
+    );
     leaflet.control.zoom({ zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(map);
     leaflet
       .tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {

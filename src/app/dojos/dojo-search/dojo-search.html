@@ -46,7 +46,13 @@
       [attr.aria-expanded]="mapOpen()"
       (click)="mapOpen.set(!mapOpen())"
     >
-      {{ mapOpen() ? 'Ocultar mapa' : 'Ver mapa' }}
+      @if (mapOpen()) {
+        <!-- En pantallas estrechas el mapa sustituye al listado, así que el botón dice otra cosa. -->
+        <span class="narrow-only">Ver listado</span>
+        <span class="wide-only">Ocultar mapa</span>
+      } @else {
+        Ver mapa
+      }
     </button>
   }
 </div>
@@ -59,29 +65,31 @@
     <button matButton="filled" type="button" (click)="dojos.reload()">Reintentar</button>
   </div>
 } @else {
-  @if (mapOpen()) {
-    <div class="map">
-      @defer (on immediate) {
-        <app-dojo-map
-          [dojos]="mapDojos()"
-          [municipality]="municipality()"
-          (municipalityChange)="updateUrl({ municipality: $event })"
-        />
-      } @loading {
-        <p>Cargando mapa…</p>
-      } @error {
-        <p role="alert">
-          No hemos podido cargar el mapa. Puedes elegir el municipio en los filtros.
-        </p>
-      }
-    </div>
-  }
-
-  <ul>
-    @for (dojo of results(); track dojo.id) {
-      <li><app-dojo-card [dojo]="dojo" /></li>
-    } @empty {
-      <li class="message">Ningún dojo cumple todos los filtros. Prueba a quitar alguno.</li>
+  <div class="results" [class.with-map]="mapOpen()">
+    @if (mapOpen()) {
+      <div class="map">
+        @defer (on immediate) {
+          <app-dojo-map
+            [dojos]="mapDojos()"
+            [municipality]="municipality()"
+            (municipalityChange)="updateUrl({ municipality: $event })"
+          />
+        } @loading {
+          <p>Cargando mapa…</p>
+        } @error {
+          <p role="alert">
+            No hemos podido cargar el mapa. Puedes elegir el municipio en los filtros.
+          </p>
+        }
+      </div>
     }
-  </ul>
+
+    <ul>
+      @for (dojo of results(); track dojo.id) {
+        <li><app-dojo-card [dojo]="dojo" /></li>
+      } @empty {
+        <li class="message">Ningún dojo cumple todos los filtros. Prueba a quitar alguno.</li>
+      }
+    </ul>
+  </div>
 }
