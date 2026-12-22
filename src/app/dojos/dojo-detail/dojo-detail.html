@@ -1,0 +1,16 @@
+@if (dojo.isLoading()) {
+  <p role="status">Cargando dojo…</p>
+} @else if (dojo.error()) {
+  <div class="message" role="alert">
+    <p>No hemos podido cargar el dojo. Comprueba tu conexión e inténtalo de nuevo.</p>
+    <button matButton="filled" type="button" (click)="dojo.reload()">Reintentar</button>
+  </div>
+} @else if (dojo.hasValue()) {
+  <article>
+    <h2>{{ dojo.value().name }}</h2>
+    <p class="municipality">{{ dojo.value().municipality }}</p>
+    <p>{{ dojo.value().description }}</p>
+  </article>
+} @else {
+  <p class="message" role="alert">Este dojo no existe.</p>
+}

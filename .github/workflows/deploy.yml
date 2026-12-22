@@ -24,6 +24,8 @@ jobs:
       - run: npm test -- --watch=false
       # GitHub Pages sirve la web en una subcarpeta con el nombre del repositorio.
       - run: npm run build -- --base-href=/${{ github.event.repository.name }}/
+      # Pages no conoce las rutas de Angular: con esta copia, un enlace directo también abre la app.
+      - run: cp dist/tatami-murcia/browser/index.html dist/tatami-murcia/browser/404.html
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
