@@ -12,6 +12,26 @@
     <h2>{{ dojo.value().name }}</h2>
     <p class="municipality">{{ dojo.value().municipality }}</p>
     <p>{{ dojo.value().description }}</p>
+
+    <h3>Horario semanal</h3>
+    <div class="schedule">
+      @for (daySchedule of schedule(); track daySchedule.day) {
+        <section>
+          <h4>{{ daySchedule.day }}</h4>
+          <ul>
+            @for (class of daySchedule.classes; track $index) {
+              <li>
+                <span class="time">{{ class.startTime }}–{{ class.endTime }}</span>
+                <strong>{{ class.art }}</strong>
+                <span>{{ class | ageRange }}</span>
+              </li>
+            }
+          </ul>
+        </section>
+      } @empty {
+        <p>Este dojo todavía no tiene clases.</p>
+      }
+    </div>
   </article>
 } @else {
   <p class="message" role="alert">Este dojo no existe.</p>

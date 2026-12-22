@@ -29,6 +29,12 @@ describe('DojoDetail', () => {
   it('muestra el dojo de la URL', async () => {
     const { page } = await open('/dojos/grulla-gris');
     expect(page.querySelector('h2')?.textContent).toBe('Dojo Grulla Gris');
+    expect([...page.querySelectorAll('h4')].map((h4) => h4.textContent)).toEqual([
+      'Martes',
+      'Jueves',
+    ]);
+    expect(page.querySelector('li')?.textContent).toContain('17:30–18:30');
+    expect(page.querySelector('li')?.textContent).toContain('De 6 a 12 años');
 
     const { violations } = await axe.run(page, { rules: { 'color-contrast': { enabled: false } } });
     expect(violations.map((violation) => violation.id)).toEqual([]);
