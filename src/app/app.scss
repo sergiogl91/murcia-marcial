@@ -1,13 +1,52 @@
-.demo-notice {
+header {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.content {
+  box-sizing: border-box;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding-inline: clamp(1rem, 2vw, 1.5rem);
+}
+
+header .content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding-block: 0.75rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  color: var(--color-text);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.dot {
+  fill: var(--color-accent);
+}
+
+header p {
   margin: 0;
-  padding: 0.5rem 1rem;
-  background: #1f2937;
-  color: #fff;
-  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
 }
 
 main {
-  max-width: 64rem;
-  margin: 0 auto;
-  padding: 2rem 1rem;
+  padding-block: 2rem 4rem;
 }

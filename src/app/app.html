@@ -1,7 +1,16 @@
-<header class="demo-notice">Demo de portfolio: los dojos que aparecen son ficticios.</header>
+<header>
+  <div class="content">
+    <a class="brand" routerLink="/">
+      <svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30">
+        <path class="ring" d="M23 7 A11 11 0 1 0 26 17" />
+        <circle class="dot" cx="15" cy="15" r="3.5" />
+      </svg>
+      Murcia Marcial
+    </a>
+    <p>Demo de portfolio · dojos ficticios</p>
+  </div>
+</header>
 
-<main>
-  <h1>{{ title() }}</h1>
-  <p>Encuentra tu dojo en la Región de Murcia.</p>
+<main class="content">
   <router-outlet />
 </main>

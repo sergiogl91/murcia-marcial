@@ -28,8 +28,8 @@ describe('DojoDetail', () => {
 
   it('muestra el dojo de la URL', async () => {
     const { page } = await open('/dojos/grulla-gris');
-    expect(page.querySelector('h2')?.textContent).toBe('Dojo Grulla Gris');
-    expect([...page.querySelectorAll('h4')].map((h4) => h4.textContent)).toEqual([
+    expect(page.querySelector('h1')?.textContent).toBe('Dojo Grulla Gris');
+    expect([...page.querySelectorAll('h3')].map((h3) => h3.textContent)).toEqual([
       'Martes',
       'Jueves',
     ]);

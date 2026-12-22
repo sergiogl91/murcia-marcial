@@ -151,7 +151,7 @@ describe('DojoSearch', () => {
     await vi.waitFor(() => http.expectOne('data/dojos.json').flush(dojos));
     await stable();
     expect(router.url).toBe('/dojos/marea-alta?art=Judo&day=Lunes');
-    expect(harness.routeNativeElement!.querySelector('h2')?.textContent).toBe('Dojo Marea Alta');
+    expect(harness.routeNativeElement!.querySelector('h1')?.textContent).toBe('Dojo Marea Alta');
 
     harness.routeNativeElement!.querySelector<HTMLAnchorElement>('a')!.click();
     await vi.waitFor(() => http.expectOne('data/dojos.json').flush(dojos));

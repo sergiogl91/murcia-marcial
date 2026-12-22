@@ -1,14 +1,13 @@
-h2 {
+h1 {
   margin: 1.5rem 0 0;
-  font-size: 1.75rem;
 }
 
 .municipality {
   margin: 0.25rem 0 0;
-  color: #4b5563;
+  color: var(--color-text-muted);
 }
 
-h3 {
+h2 {
   margin: 2rem 0 1rem;
   font-size: 1.25rem;
 }
@@ -21,12 +20,12 @@ h3 {
 
 section {
   padding: 1rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border);
   border-radius: 0.5rem;
-  background: #fff;
+  background: var(--color-surface);
 }
 
-h4 {
+h3 {
   margin: 0;
   font-size: 1rem;
 }
@@ -42,7 +41,7 @@ li {
   gap: 0.125rem;
   margin-top: 0.75rem;
   padding-top: 0.75rem;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--color-border);
   font-size: 0.9rem;
 }
 

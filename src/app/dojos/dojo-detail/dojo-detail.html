@@ -9,15 +9,15 @@
   </div>
 } @else if (dojo.hasValue()) {
   <article>
-    <h2>{{ dojo.value().name }}</h2>
+    <h1>{{ dojo.value().name }}</h1>
     <p class="municipality">{{ dojo.value().municipality }}</p>
     <p>{{ dojo.value().description }}</p>
 
-    <h3>Horario semanal</h3>
+    <h2>Horario semanal</h2>
     <div class="schedule">
       @for (daySchedule of schedule(); track daySchedule.day) {
         <section>
-          <h4>{{ daySchedule.day }}</h4>
+          <h3>{{ daySchedule.day }}</h3>
           <ul>
             @for (class of daySchedule.classes; track $index) {
               <li>
