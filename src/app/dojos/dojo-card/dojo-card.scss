@@ -1,0 +1,34 @@
+article {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 1.25rem;
+  border: 1px solid #d1d5db;
+  border-top: 4px solid #b91c1c;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.municipality {
+  margin: 0.25rem 0 0;
+  color: #4b5563;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid #e5e7eb;
+  font-size: 0.9rem;
+}
