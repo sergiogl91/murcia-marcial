@@ -2,17 +2,58 @@ h1 {
   margin-bottom: 1.5rem;
 }
 
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  margin: 1.5rem 0 1rem;
+
+  p {
+    // Empuja los botones a la derecha.
+    margin: 0 auto 0 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    outline: none;
+  }
+}
+
+.filters-toggle {
+  width: 100%;
+}
+
+app-dojo-filters {
+  display: none;
+  margin-top: 0.75rem;
+
+  &.open {
+    display: block;
+  }
+}
+
+@media (min-width: 48rem) {
+  .filters-toggle {
+    display: none;
+  }
+
+  app-dojo-filters {
+    display: block;
+    margin-top: 0;
+  }
+}
+
 .map {
   // Reserva el hueco para que el listado no salte cuando llega el mapa.
   min-height: 22rem;
-  margin-top: 1rem;
+  margin-bottom: 1rem;
 }
 
 ul {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
   gap: 1rem;
-  margin: 1rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }

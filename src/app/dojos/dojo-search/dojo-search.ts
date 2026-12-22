@@ -8,13 +8,9 @@ import { DojoCard } from '../dojo-card/dojo-card';
 import { DojoFilters } from '../dojo-filters/dojo-filters';
 import { DojoMap } from '../dojo-map/dojo-map';
 import { DojoCriteria, filterDojos } from '../filter-dojos';
+import { oneOf } from '../one-of';
 
 // Cualquiera puede escribir lo que quiera en la URL: lo que no reconocemos se ignora.
-const oneOf =
-  <T>(options: readonly T[]) =>
-  (value: unknown): T | null =>
-    options.find((option) => option === value) ?? null;
-
 const toAge = (value: unknown): number | null =>
   typeof value === 'string' && /^\d+$/.test(value) ? Number(value) : null;
 
@@ -45,6 +41,12 @@ export class DojoSearch {
     age: this.age(),
     day: this.day(),
   }));
+
+  protected readonly activeFilters = computed(
+    () => Object.values(this.criteria()).filter((value) => value !== null).length,
+  );
+  // Solo afecta al móvil: en pantallas anchas los filtros están siempre a la vista.
+  protected readonly filtersOpen = signal(false);
 
   protected readonly results = computed(() => filterDojos(this.allDojos(), this.criteria()));
 

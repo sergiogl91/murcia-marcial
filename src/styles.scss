@@ -13,6 +13,8 @@
   --color-surface: #fff;
   --color-surface-soft: #e9ecf4;
   --color-border: #e6decf;
+  // Borde de campos y botones: más oscuro para que se vea dónde se puede pulsar.
+  --color-control: #868ca0;
   // Solo para lo seleccionado y el foco: si se usa en todo, deja de destacar.
   --color-accent: #b4532f;
 }
@@ -32,11 +34,16 @@ html {
       on-primary: var(--color-surface),
       surface: var(--color-background),
       on-surface: var(--color-text),
-      surface-variant: var(--color-surface-soft),
       on-surface-variant: var(--color-text-muted),
-      surface-container: var(--color-surface),
-      secondary-container: var(--color-surface-soft),
-      on-secondary-container: var(--color-primary),
+      outline: var(--color-control),
+    )
+  );
+  @include mat.button-overrides(
+    (
+      filled-container-height: 2.75rem,
+      filled-container-shape: 0.625rem,
+      outlined-container-height: 2.75rem,
+      outlined-container-shape: 0.625rem,
     )
   );
 }

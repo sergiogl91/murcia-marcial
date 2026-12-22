@@ -1,6 +1,19 @@
 <h1>Encuentra tu dojo en la Región de Murcia</h1>
 
+<button
+  class="filters-toggle"
+  matButton="outlined"
+  type="button"
+  aria-controls="filters"
+  [attr.aria-expanded]="filtersOpen()"
+  (click)="filtersOpen.set(!filtersOpen())"
+>
+  Filtros{{ activeFilters() ? ' (' + activeFilters() + ')' : '' }}
+</button>
+
 <app-dojo-filters
+  id="filters"
+  [class.open]="filtersOpen()"
   [art]="art()"
   (artChange)="updateUrl({ art: $event })"
   [municipality]="municipality()"
@@ -9,16 +22,34 @@
   (ageChange)="updateUrl({ age: $event })"
   [day]="day()"
   (dayChange)="updateUrl({ day: $event })"
-  (cleared)="clearFilters()"
 />
 
-<p role="status">
-  @if (dojos.isLoading()) {
-    Cargando dojos…
-  } @else if (dojos.hasValue()) {
-    {{ results().length }} {{ results().length === 1 ? 'dojo' : 'dojos' }}
+<div class="toolbar">
+  <p #count role="status" tabindex="-1">
+    @if (dojos.isLoading()) {
+      Cargando dojos…
+    } @else if (dojos.hasValue()) {
+      {{ results().length }} {{ results().length === 1 ? 'dojo' : 'dojos' }}
+    }
+  </p>
+
+  @if (activeFilters()) {
+    <!-- El botón desaparece al pulsarlo: sin mover el foco, el teclado volvería al inicio. -->
+    <button matButton="outlined" type="button" (click)="clearFilters(); count.focus()">
+      Limpiar filtros
+    </button>
   }
-</p>
+  @if (dojos.hasValue()) {
+    <button
+      matButton="filled"
+      type="button"
+      [attr.aria-expanded]="mapOpen()"
+      (click)="mapOpen.set(!mapOpen())"
+    >
+      {{ mapOpen() ? 'Ocultar mapa' : 'Ver mapa' }}
+    </button>
+  }
+</div>
 
 @if (dojos.isLoading()) {
   <!-- El aviso de carga ya está arriba. -->
@@ -28,15 +59,6 @@
     <button matButton="filled" type="button" (click)="dojos.reload()">Reintentar</button>
   </div>
 } @else {
-  <button
-    matButton="outlined"
-    type="button"
-    [attr.aria-expanded]="mapOpen()"
-    (click)="mapOpen.set(!mapOpen())"
-  >
-    {{ mapOpen() ? 'Ocultar mapa' : 'Ver mapa' }}
-  </button>
-
   @if (mapOpen()) {
     <div class="map">
       @defer (on immediate) {

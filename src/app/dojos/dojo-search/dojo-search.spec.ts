@@ -20,6 +20,8 @@ describe('DojoSearch', () => {
       http: TestBed.inject(HttpTestingController),
       stable: () => harness.fixture.whenStable(),
       names: () => [...page.querySelectorAll('h2')].map((h2) => h2.textContent?.trim()),
+      button: (text: string) =>
+        [...page.querySelectorAll('button')].find((b) => b.textContent?.trim() === text),
       status: () => page.querySelector('[role=status]')?.textContent?.trim(),
     };
   }
@@ -64,12 +66,39 @@ describe('DojoSearch', () => {
     expect(status()).toBe('1 dojo');
   });
 
+  it('elegir una opción la guarda en la URL, y la URL marca la opción', async () => {
+    const { page, router, stable } = await open('/?day=Lunes');
+    const [art, , day] = page.querySelectorAll('select');
+    expect(day.value).toBe('Lunes');
+
+    art.value = 'Judo';
+    art.dispatchEvent(new Event('change'));
+    await stable();
+    expect(router.url).toBe('/?day=Lunes&art=Judo');
+
+    art.value = '';
+    art.dispatchEvent(new Event('change'));
+    await stable();
+    expect(router.url).toBe('/?day=Lunes');
+  });
+
+  it('el botón de filtros dice cuántos hay puestos y si el panel está abierto', async () => {
+    const { button, stable } = await open('/?day=Lunes&art=Judo');
+    const toggle = button('Filtros (2)')!;
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    toggle.click();
+    await stable();
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+  });
+
   it('al limpiar quita todos los filtros de la URL', async () => {
-    const { page, router, stable, names } = await open('/?art=Judo&age=4&day=Martes');
-    page.querySelector('button')!.click();
+    const { page, router, stable, names, button } = await open('/?art=Judo&age=4&day=Martes');
+    button('Limpiar filtros')!.click();
     await stable();
 
     expect(router.url).toBe('/');
+    expect(button('Limpiar filtros')).toBeUndefined();
+    expect(document.activeElement).toBe(page.querySelector('[role=status]'));
     expect(names()).toHaveLength(dojos.length);
     expect(page.querySelector('input')!.value).toBe('');
   });
@@ -112,12 +141,10 @@ describe('DojoSearch', () => {
   });
 
   it('el mapa cuenta los dojos de cada municipio y filtra al pulsar', async () => {
-    const { page, router, stable, status } = await open('/?art=Judo');
+    const { page, router, stable, status, button } = await open('/?art=Judo');
     expect(page.querySelector('app-dojo-map')).toBeNull();
 
-    const button = (text: string) =>
-      [...page.querySelectorAll('button')].find((b) => b.textContent?.trim() === text)!;
-    button('Ver mapa').click();
+    button('Ver mapa')!.click();
     await vi.waitFor(() => expect(page.querySelector('.dojo-marker')).not.toBeNull());
     await stable();
 
