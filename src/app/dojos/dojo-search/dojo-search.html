@@ -1,5 +1,5 @@
 <ul>
-  @for (dojo of dojos; track dojo.id) {
+  @for (dojo of dojos(); track dojo.id) {
     <li><app-dojo-card [dojo]="dojo" /></li>
   }
 </ul>
