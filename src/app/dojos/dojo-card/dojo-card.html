@@ -10,20 +10,19 @@
     <h2>
       <a [routerLink]="['/dojos', dojo().id]" queryParamsHandling="preserve">{{ dojo().name }}</a>
     </h2>
-    <p>{{ dojo().municipality }} · {{ arts().join(' y ') }}</p>
+    <p>{{ arts().join(' y ') }}</p>
 
-    <ul>
-      @for (group of groups(); track $index) {
-        <li>
-          <span>
-            <strong>{{ group.shortDays }}</strong> · {{ group.startTime }}–{{ group.endTime }}
-            @if (arts().length > 1) {
-              <span class="art">{{ group.art }}</span>
-            }
-          </span>
-          <span class="ages">{{ group | ageRange }}</span>
-        </li>
+    <p class="summary">
+      <span>{{ dojo().municipality }}</span>
+      <span>{{ ages() | ageRange }}</span>
+    </p>
+
+    <!-- Las letras son para verlas; un lector de pantalla lee los días completos. -->
+    <p class="visually-hidden">Días con clase: {{ classDays() }}</p>
+    <div class="days" aria-hidden="true">
+      @for (day of days(); track day.name) {
+        <span [class.active]="day.hasClass">{{ day.letter }}</span>
       }
-    </ul>
+    </div>
   </div>
 </article>

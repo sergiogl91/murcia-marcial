@@ -74,3 +74,14 @@ button:focus-visible {
   border-radius: 0.5rem;
   text-align: center;
 }
+
+// Se oculta a la vista, pero los lectores de pantalla lo leen.
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

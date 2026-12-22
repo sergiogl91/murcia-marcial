@@ -22,25 +22,36 @@ const dojo: Dojo = {
 };
 
 describe('DojoCard', () => {
-  it('muestra los datos del dojo que recibe y sus clases', async () => {
+  async function render(value: Dojo) {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(DojoCard);
-    fixture.componentRef.setInput('dojo', dojo);
+    fixture.componentRef.setInput('dojo', value);
     await fixture.whenStable();
-    const element = fixture.nativeElement as HTMLElement;
-    const classes = [...element.querySelectorAll('li')].map((li) => li.textContent);
+    return fixture.nativeElement as HTMLElement;
+  }
+
+  it('resume el dojo: nombre, artes, municipio, edades y días', async () => {
+    const element = await render(dojo);
+    const active = [...element.querySelectorAll('.days .active')].map((day) => day.textContent);
 
     expect(element.querySelector('h2')?.textContent?.trim()).toBe('Dojo de Prueba');
-    expect(classes).toHaveLength(2);
-    expect(classes[0]).toContain('De 6 a 12 años');
-    expect(classes[1]).toContain('Desde 16 años');
-    expect(element.querySelector('p')?.textContent).toBe('Murcia · Judo y Hapkido');
-    // Un dibujo por arte, y cada horario dice de cuál es.
-    expect([...element.querySelectorAll('img')].map((img) => img.getAttribute('src'))).toEqual([
+    expect(element.textContent).toContain('Judo y Hapkido');
+    expect(element.textContent).toContain('Murcia');
+    expect(element.textContent).toContain('Desde 6 años');
+    expect(element.textContent).toContain('Días con clase: Lunes, Martes');
+    expect(active).toEqual(['L', 'M']);
+  });
+
+  it('muestra un dibujo por cada arte marcial', async () => {
+    const images = [...(await render(dojo)).querySelectorAll('img')];
+    expect(images.map((img) => img.getAttribute('src'))).toEqual([
       'illustrations/judo.svg',
       'illustrations/hapkido.svg',
     ]);
-    expect(classes[1]).toContain('Mar');
-    expect(classes[1]).toContain('Hapkido');
+  });
+
+  it('indica la edad máxima si todas las clases la tienen', async () => {
+    const element = await render({ ...dojo, classes: [dojo.classes[0]] });
+    expect(element.textContent).toContain('De 6 a 12 años');
   });
 });
