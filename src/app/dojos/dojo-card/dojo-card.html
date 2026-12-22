@@ -1,17 +1,29 @@
 <article>
-  <h2>
-    <a [routerLink]="['/dojos', dojo().id]" queryParamsHandling="preserve">{{ dojo().name }}</a>
-  </h2>
-  <p class="municipality">{{ dojo().municipality }}</p>
-  <p>{{ dojo().description }}</p>
-
-  <ul>
-    @for (class of dojo().classes; track $index) {
-      <li>
-        <strong>{{ class.art }}</strong>
-        <span>{{ class.day }}, {{ class.startTime }}–{{ class.endTime }}</span>
-        <span>{{ class | ageRange }}</span>
-      </li>
+  <div class="illustrations">
+    @for (art of arts(); track art) {
+      <!-- alt vacío: es decoración, el arte ya está escrito debajo. -->
+      <img [src]="illustrations[art]" alt="" width="320" height="140" />
     }
-  </ul>
+  </div>
+
+  <div class="content">
+    <h2>
+      <a [routerLink]="['/dojos', dojo().id]" queryParamsHandling="preserve">{{ dojo().name }}</a>
+    </h2>
+    <p>{{ dojo().municipality }} · {{ arts().join(' y ') }}</p>
+
+    <ul>
+      @for (group of groups(); track $index) {
+        <li>
+          <span>
+            <strong>{{ group.shortDays }}</strong> · {{ group.startTime }}–{{ group.endTime }}
+            @if (arts().length > 1) {
+              <span class="art">{{ group.art }}</span>
+            }
+          </span>
+          <span class="ages">{{ group | ageRange }}</span>
+        </li>
+      }
+    </ul>
+  </div>
 </article>

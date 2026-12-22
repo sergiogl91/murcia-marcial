@@ -34,5 +34,13 @@ describe('DojoCard', () => {
     expect(classes).toHaveLength(2);
     expect(classes[0]).toContain('De 6 a 12 años');
     expect(classes[1]).toContain('Desde 16 años');
+    expect(element.querySelector('p')?.textContent).toBe('Murcia · Judo y Hapkido');
+    // Un dibujo por arte, y cada horario dice de cuál es.
+    expect([...element.querySelectorAll('img')].map((img) => img.getAttribute('src'))).toEqual([
+      'illustrations/judo.svg',
+      'illustrations/hapkido.svg',
+    ]);
+    expect(classes[1]).toContain('Mar');
+    expect(classes[1]).toContain('Hapkido');
   });
 });
