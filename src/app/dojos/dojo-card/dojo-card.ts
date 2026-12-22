@@ -2,6 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AgeRangePipe } from '../age-range-pipe';
 import { ART_ILLUSTRATIONS } from '../art-illustrations';
+import { agesOf, artsOf } from '../class-summary';
 import { Dojo, WEEKDAYS } from '../dojo';
 
 @Component({
@@ -14,7 +15,7 @@ export class DojoCard {
   readonly dojo = input.required<Dojo>();
 
   protected readonly illustrations = ART_ILLUSTRATIONS;
-  protected readonly arts = computed(() => [...new Set(this.dojo().classes.map((c) => c.art))]);
+  protected readonly arts = computed(() => artsOf(this.dojo().classes));
 
   protected readonly days = computed(() =>
     WEEKDAYS.map((name) => ({
@@ -31,12 +32,5 @@ export class DojoCard {
       .join(', '),
   );
 
-  protected readonly ages = computed(() => {
-    const maxAges = this.dojo().classes.map((c) => c.maxAge);
-    return {
-      minAge: Math.min(...this.dojo().classes.map((c) => c.minAge)),
-      // Basta una clase sin edad máxima para que el dojo no la tenga.
-      maxAge: maxAges.includes(null) ? null : Math.max(...maxAges.map(Number)),
-    };
-  });
+  protected readonly ages = computed(() => agesOf(this.dojo().classes));
 }

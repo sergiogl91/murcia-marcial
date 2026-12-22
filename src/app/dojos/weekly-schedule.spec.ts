@@ -1,4 +1,4 @@
-import { DojoClass, Weekday } from './dojo';
+import { DojoClass, Weekday, WEEKDAYS } from './dojo';
 import { weeklySchedule } from './weekly-schedule';
 
 function classOn(day: Weekday, startTime: string): DojoClass {
@@ -13,11 +13,13 @@ describe('weeklySchedule', () => {
       classOn('Lunes', '09:30'),
     ]);
 
-    expect(schedule.map(({ day }) => day)).toEqual(['Lunes', 'Jueves']);
+    expect(schedule.map(({ day }) => day)).toEqual(WEEKDAYS);
     expect(schedule[0].classes.map((c) => c.startTime)).toEqual(['09:30', '20:00']);
+    expect(schedule[3].classes.map((c) => c.startTime)).toEqual(['18:00']);
   });
 
-  it('no devuelve días si no hay clases', () => {
-    expect(weeklySchedule([])).toEqual([]);
+  it('incluye también los días sin clase', () => {
+    const schedule = weeklySchedule([classOn('Lunes', '18:00')]);
+    expect(schedule.filter(({ classes }) => classes.length === 0).length).toBe(5);
   });
 });

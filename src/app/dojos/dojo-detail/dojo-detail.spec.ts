@@ -29,15 +29,24 @@ describe('DojoDetail', () => {
   it('muestra el dojo de la URL', async () => {
     const { page } = await open('/dojos/grulla-gris');
     expect(page.querySelector('h1')?.textContent).toBe('Dojo Grulla Gris');
-    expect([...page.querySelectorAll('h3')].map((h3) => h3.textContent)).toEqual([
-      'Martes',
-      'Jueves',
-    ]);
-    expect(page.querySelector('li')?.textContent).toContain('17:30–18:30');
-    expect(page.querySelector('li')?.textContent).toContain('De 6 a 12 años');
+    const text = (selector: string) =>
+      [...page.querySelectorAll(selector)].map((element) => element.textContent?.trim());
+
+    expect(text('.tags li')).toEqual(['Hapkido', 'Desde 6 años', 'Origen: Corea']);
+    expect(text('h3')).toEqual(['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']);
+    expect(text('section.empty h3')).toEqual(['Lunes', 'Miércoles', 'Viernes', 'Sábado']);
+    expect(text('.week li')[0]).toContain('17:30–18:30');
+    expect(text('.week li')[0]).toContain('De 6 a 12 años');
 
     const { violations } = await axe.run(page, { rules: { 'color-contrast': { enabled: false } } });
     expect(violations.map((violation) => violation.id)).toEqual([]);
+  });
+
+  it('no repite el país si las dos artes vienen del mismo', async () => {
+    const { page } = await open('/dojos/almendro-en-flor');
+    const tags = [...page.querySelectorAll('.tags li')].map((tag) => tag.textContent?.trim());
+    expect(tags.filter((tag) => tag?.startsWith('Origen'))).toEqual(['Origen: Japón']);
+    expect(page.querySelectorAll('.illustrations img').length).toBe(2);
   });
 
   it('avisa si el dojo no existe', async () => {

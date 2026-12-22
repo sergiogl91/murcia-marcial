@@ -1,4 +1,7 @@
-<a routerLink="/" queryParamsHandling="preserve">← Volver al buscador</a>
+<a class="back" matButton="outlined" routerLink="/" queryParamsHandling="preserve">
+  <svg matButtonIcon aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+  Volver al buscador
+</a>
 
 @if (dojo.isLoading()) {
   <p role="status">Cargando dojo…</p>
@@ -8,31 +11,60 @@
     <button matButton="filled" type="button" (click)="dojo.reload()">Reintentar</button>
   </div>
 } @else if (dojo.hasValue()) {
-  <article>
-    <h1>{{ dojo.value().name }}</h1>
-    <p class="municipality">{{ dojo.value().municipality }}</p>
-    <p>{{ dojo.value().description }}</p>
+  <article [class.two-arts]="arts().length > 1">
+    <div class="intro">
+      <h1>{{ dojo.value().name }}</h1>
+      <p class="municipality">{{ dojo.value().municipality }}</p>
+      <p>{{ dojo.value().description }}</p>
 
-    <h2>Horario semanal</h2>
-    <div class="schedule">
-      @for (daySchedule of schedule(); track daySchedule.day) {
-        <section>
-          <h3>{{ daySchedule.day }}</h3>
-          <ul>
-            @for (class of daySchedule.classes; track $index) {
-              <li>
-                <span class="time">{{ class.startTime }}–{{ class.endTime }}</span>
-                <strong>{{ class.art }}</strong>
-                <span>{{ class | ageRange }}</span>
-              </li>
-            }
-          </ul>
-        </section>
-      } @empty {
-        <p>Este dojo todavía no tiene clases.</p>
+      <ul class="tags">
+        @for (art of arts(); track art) {
+          <li class="art">{{ art }}</li>
+        }
+        @if (ages(); as ages) {
+          <li>{{ ages | ageRange }}</li>
+        }
+        @for (country of origins(); track country.name) {
+          <li>
+            <img [src]="country.icon" alt="" width="18" height="18" />Origen: {{ country.name }}
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="illustrations">
+      @for (art of arts(); track art) {
+        <img [src]="illustrations[art]" alt="" width="320" height="140" />
       }
     </div>
   </article>
+
+  <section class="schedule">
+    <h2>Horario semanal</h2>
+    @if (classes().length > 0) {
+      <div class="week">
+        @for (daySchedule of schedule(); track daySchedule.day) {
+          <section [class.empty]="daySchedule.classes.length === 0">
+            <h3>{{ daySchedule.day }}</h3>
+            <ul>
+              @for (class of daySchedule.classes; track $index) {
+                <li>
+                  <strong>{{ class.startTime }}–{{ class.endTime }}</strong>
+                  <span class="class-art">{{ class.art }}</span>
+                  <span class="class-ages">{{ class | ageRange }}</span>
+                </li>
+              }
+            </ul>
+            @if (daySchedule.classes.length === 0) {
+              <p>Sin clases</p>
+            }
+          </section>
+        }
+      </div>
+    } @else {
+      <p>Este dojo todavía no tiene clases.</p>
+    }
+  </section>
 } @else {
   <p class="message" role="alert">Este dojo no existe.</p>
 }

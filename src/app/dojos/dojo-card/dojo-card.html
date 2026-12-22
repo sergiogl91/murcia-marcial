@@ -14,7 +14,9 @@
 
     <p class="summary">
       <span>{{ dojo().municipality }}</span>
-      <span>{{ ages() | ageRange }}</span>
+      @if (ages(); as ages) {
+        <span>{{ ages | ageRange }}</span>
+      }
     </p>
 
     <!-- Las letras son para verlas; un lector de pantalla lee los días completos. -->
