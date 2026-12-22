@@ -50,3 +50,8 @@ header p {
 main {
   padding-block: 2rem 4rem;
 }
+
+// Recibe el foco desde el código, no con el tabulador: el borde solo confundiría.
+main:focus {
+  outline: none;
+}
