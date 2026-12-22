@@ -56,3 +56,21 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Design services around a single responsibility
 - Prefer the `@Service` decorator over `@Injectable({providedIn: 'root'})` for new singleton services (Angular v22+)
 - Use the `inject()` function instead of constructor injection
+
+# Proyecto: Tatami Murcia
+
+Buscador y reservas de dojos en la Región de Murcia. Proyecto de portfolio para aprender Angular.
+
+## Reglas del proyecto
+
+- Los dojos son ficticios y los municipios reales. Nunca inventar horarios, precios o plazas para un dojo real.
+- El aviso de demo debe estar siempre visible.
+- Textos de la interfaz en español; nombres de código en inglés.
+- TypeScript se queda en la versión que admite Angular, aunque npm ofrezca una mayor.
+
+## Forma de trabajo
+
+- Un paso y un concepto cada vez. No adelantar funciones de pasos posteriores.
+- Explicar cada concepto desde cero y después compararlo con React, explicando también la parte de React.
+- Antes de cerrar un paso, Sergio explica el código con sus palabras.
+- Verificar con `npm run build`, `npm test -- --watch=false` y el navegador.
