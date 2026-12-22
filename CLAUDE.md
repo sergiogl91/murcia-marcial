@@ -57,7 +57,7 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Prefer the `@Service` decorator over `@Injectable({providedIn: 'root'})` for new singleton services (Angular v22+)
 - Use the `inject()` function instead of constructor injection
 
-# Proyecto: Tatami Murcia
+# Proyecto: Murcia Marcial
 
 Buscador y reservas de dojos en la Región de Murcia. Proyecto de portfolio para aprender Angular.
 
