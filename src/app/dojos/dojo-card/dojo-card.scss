@@ -26,7 +26,8 @@ article {
 
 .illustrations {
   display: flex;
-  height: 8.25rem;
+  // Proporción y no altura fija: si la tarjeta se ensancha, el dibujo no se recorta más.
+  aspect-ratio: 3 / 1;
 }
 
 img {
