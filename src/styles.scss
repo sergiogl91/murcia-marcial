@@ -1,6 +1,20 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+html {
+  // Fuentes del sistema: evitan pedir Roboto a los servidores de Google en cada visita.
+  @include mat.theme(
+    (
+      color: mat.$red-palette,
+      typography: system-ui,
+      density: 0,
+    )
+  );
+}
 
 body {
+  color-scheme: light;
   margin: 0;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
   font-family: system-ui, sans-serif;
 }
