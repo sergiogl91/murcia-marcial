@@ -80,7 +80,7 @@ describe('DojoSearch', () => {
 
     http.expectOne('data/dojos.json').flush(dojos);
     await stable();
-    expect(status()).toBe('15 dojos');
+    expect(status()).toBe(`${dojos.length} dojos`);
   });
 
   it('si falla la carga lo explica y permite reintentar', async () => {
