@@ -1,10 +1,11 @@
 import { Component, inject, input } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { MatButton } from '@angular/material/button';
+import { RouterLink } from '@angular/router';
 import { DojoApi } from '../dojo-api';
 
 @Component({
-  imports: [MatButton],
+  imports: [MatButton, RouterLink],
   selector: 'app-dojo-detail',
   styleUrl: './dojo-detail.scss',
   templateUrl: './dojo-detail.html',

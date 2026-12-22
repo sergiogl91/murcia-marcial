@@ -14,11 +14,12 @@ describe('DojoSearch', () => {
     const harness = await RouterTestingHarness.create(url);
     const page = harness.routeNativeElement!;
     return {
+      harness,
       page,
       router: TestBed.inject(Router),
       http: TestBed.inject(HttpTestingController),
       stable: () => harness.fixture.whenStable(),
-      names: () => [...page.querySelectorAll('h2')].map((h2) => h2.textContent),
+      names: () => [...page.querySelectorAll('h2')].map((h2) => h2.textContent?.trim()),
       status: () => page.querySelector('[role=status]')?.textContent?.trim(),
     };
   }
@@ -108,5 +109,22 @@ describe('DojoSearch', () => {
   it('no tiene errores de accesibilidad detectables', async () => {
     const { page } = await open('/');
     expect(await accessibilityErrors(page)).toEqual([]);
+  });
+
+  it('abre la ficha de un dojo y vuelve con los mismos filtros', async () => {
+    const { harness, page, router, http, stable } = await open('/?art=Judo&day=Lunes');
+
+    page.querySelector<HTMLAnchorElement>('h2 a')!.click();
+    // stable() no termina con una petición a medias, así que primero respondemos a la de la ficha.
+    await vi.waitFor(() => http.expectOne('data/dojos.json').flush(dojos));
+    await stable();
+    expect(router.url).toBe('/dojos/marea-alta?art=Judo&day=Lunes');
+    expect(harness.routeNativeElement!.querySelector('h2')?.textContent).toBe('Dojo Marea Alta');
+
+    harness.routeNativeElement!.querySelector<HTMLAnchorElement>('a')!.click();
+    await vi.waitFor(() => http.expectOne('data/dojos.json').flush(dojos));
+    await stable();
+    expect(router.url).toBe('/?art=Judo&day=Lunes');
+    expect(harness.routeNativeElement!.querySelectorAll('app-dojo-card')).toHaveLength(2);
   });
 });

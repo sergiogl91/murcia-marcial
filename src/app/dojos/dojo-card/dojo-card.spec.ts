@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Dojo } from '../dojo';
 import { DojoCard } from './dojo-card';
 
@@ -22,13 +23,14 @@ const dojo: Dojo = {
 
 describe('DojoCard', () => {
   it('muestra los datos del dojo que recibe y sus clases', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(DojoCard);
     fixture.componentRef.setInput('dojo', dojo);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
     const classes = [...element.querySelectorAll('li')].map((li) => li.textContent);
 
-    expect(element.querySelector('h2')?.textContent).toBe('Dojo de Prueba');
+    expect(element.querySelector('h2')?.textContent?.trim()).toBe('Dojo de Prueba');
     expect(classes).toHaveLength(2);
     expect(classes[0]).toContain('De 6 a 12 años');
     expect(classes[1]).toContain('Desde 16 años');

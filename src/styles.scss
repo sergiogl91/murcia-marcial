@@ -19,6 +19,10 @@ body {
   font-family: system-ui, sans-serif;
 }
 
+a {
+  color: var(--mat-sys-primary);
+}
+
 // Global porque lo usan el buscador y la ficha.
 .message {
   padding: 2rem 1rem;
