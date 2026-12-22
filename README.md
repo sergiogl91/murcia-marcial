@@ -1,59 +1,39 @@
 # Murcia Marcial
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+Buscador de dojos y clases de artes marciales en la Región de Murcia, hecho con Angular 22.
 
-## Development server
+> Es una demo de portfolio: los municipios son reales, pero los dojos, horarios y clases son ficticios.
 
-To start a local development server, run:
+## Qué hace
 
-```bash
-ng serve
-```
+- Filtra por arte marcial, municipio, edad y día. Una misma clase tiene que cumplir todos los filtros.
+- Guarda los filtros en la URL, así que cada búsqueda se puede compartir.
+- Avisa mientras carga, si algo falla (con opción de reintentar) y si no hay resultados.
+- Se adapta al móvil y revisa la accesibilidad con axe en los tests.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Decisiones técnicas
 
-## Code scaffolding
+- **La URL es la única fuente de los filtros.** La página los lee con `input()` y los cambia navegando.
+- **El acceso a datos está aislado en `DojoApi`.** Hoy lee un JSON; cambiar a una API no afecta a la interfaz.
+- **El filtrado es una función sin dependencias de Angular**, fácil de probar y reutilizar.
+- **Los datos externos se validan:** los valores desconocidos de la URL se ignoran y un test revisa el JSON.
+- **El código se organiza por funcionalidad**, como recomienda la guía de estilo de Angular.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Cómo está hecho
 
-```bash
-ng generate component component-name
-```
+Desarrollado con Claude Code, paso a paso, revisando y entendiendo cada cambio. Las reglas que sigue la IA están en [CLAUDE.md](CLAUDE.md).
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Desarrollo
 
 ```bash
-ng build
+npm install
+npm start
+npm test -- --watch=false
+npm run build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Próximos pasos
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Ficha del dojo, mapa y calendario.
+- API con NestJS y reservas de clases de prueba.
+- Panel para el dojo.
