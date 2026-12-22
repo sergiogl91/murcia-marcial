@@ -10,11 +10,7 @@
       <li>
         <strong>{{ class.art }}</strong>
         <span>{{ class.day }}, {{ class.startTime }}–{{ class.endTime }}</span>
-        <span>{{
-          class.maxAge === null
-            ? 'Desde ' + class.minAge + ' años'
-            : 'De ' + class.minAge + ' a ' + class.maxAge + ' años'
-        }}</span>
+        <span>{{ class | ageRange }}</span>
       </li>
     }
   </ul>
