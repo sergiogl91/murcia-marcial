@@ -1,4 +1,14 @@
-<app-dojo-filters [(art)]="art" [(municipality)]="municipality" [(age)]="age" [(day)]="day" />
+<app-dojo-filters
+  [art]="art()"
+  (artChange)="updateUrl({ art: $event })"
+  [municipality]="municipality()"
+  (municipalityChange)="updateUrl({ municipality: $event })"
+  [age]="age()"
+  (ageChange)="updateUrl({ age: $event })"
+  [day]="day()"
+  (dayChange)="updateUrl({ day: $event })"
+  (cleared)="clearFilters()"
+/>
 
 <p role="status">{{ results().length }} {{ results().length === 1 ? 'dojo' : 'dojos' }}</p>
 
