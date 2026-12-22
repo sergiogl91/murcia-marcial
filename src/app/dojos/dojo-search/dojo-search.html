@@ -1,5 +1,9 @@
+<app-dojo-filters [(art)]="art" [(municipality)]="municipality" [(age)]="age" [(day)]="day" />
+
+<p role="status">{{ results().length }} {{ results().length === 1 ? 'dojo' : 'dojos' }}</p>
+
 <ul>
-  @for (dojo of dojos(); track dojo.id) {
+  @for (dojo of results(); track dojo.id) {
     <li><app-dojo-card [dojo]="dojo" /></li>
   }
 </ul>

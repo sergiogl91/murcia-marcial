@@ -1,0 +1,46 @@
+<search aria-label="Filtrar dojos">
+  <mat-form-field>
+    <mat-label>Arte marcial</mat-label>
+    <mat-select [(value)]="art">
+      <mat-option [value]="null">Todas</mat-option>
+      @for (option of arts; track option) {
+        <mat-option [value]="option">{{ option }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Municipio</mat-label>
+    <mat-select [(value)]="municipality">
+      <mat-option [value]="null">Todos</mat-option>
+      @for (option of municipalities; track option) {
+        <mat-option [value]="option">{{ option }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Edad del alumno</mat-label>
+    <input
+      matInput
+      #ageInput
+      type="number"
+      min="0"
+      max="120"
+      [value]="age() ?? ''"
+      (input)="setAge(ageInput.value)"
+    />
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Día</mat-label>
+    <mat-select [(value)]="day">
+      <mat-option [value]="null">Todos</mat-option>
+      @for (option of weekdays; track option) {
+        <mat-option [value]="option">{{ option }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <button matButton type="button" (click)="clear()">Limpiar filtros</button>
+</search>
