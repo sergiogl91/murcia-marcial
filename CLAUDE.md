@@ -68,6 +68,13 @@ Buscador y reservas de dojos en la Región de Murcia. Proyecto de portfolio para
 - Textos de la interfaz en español; nombres de código en inglés.
 - TypeScript se queda en la versión que admite Angular, aunque npm ofrezca una mayor.
 
+## Estructura
+
+- Una carpeta por funcionalidad en `src/app/` (`dojos/`, `bookings/`...), creada solo cuando haga falta. Nada de `components/`, `services/` o `models/`.
+- Cada componente en su carpeta, con su plantilla, estilos y test.
+- `shared/` solo para lo que usen dos funcionalidades o más.
+- Cada página se carga con carga diferida desde las rutas.
+
 ## Forma de trabajo
 
 - Un paso y un concepto cada vez. No adelantar funciones de pasos posteriores.
