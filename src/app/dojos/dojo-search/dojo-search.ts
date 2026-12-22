@@ -1,5 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { MatButton } from '@angular/material/button';
 import { Router } from '@angular/router';
 import { MARTIAL_ARTS, MartialArt, MUNICIPALITIES, Municipality, Weekday, WEEKDAYS } from '../dojo';
 import { DojoApi } from '../dojo-api';
@@ -17,7 +18,7 @@ const toAge = (value: unknown): number | null =>
   typeof value === 'string' && /^\d+$/.test(value) ? Number(value) : null;
 
 @Component({
-  imports: [DojoCard, DojoFilters],
+  imports: [DojoCard, DojoFilters, MatButton],
   selector: 'app-dojo-search',
   styleUrl: './dojo-search.scss',
   templateUrl: './dojo-search.html',
@@ -25,7 +26,8 @@ const toAge = (value: unknown): number | null =>
 export class DojoSearch {
   private readonly dojoApi = inject(DojoApi);
   private readonly router = inject(Router);
-  private readonly dojos = toSignal(this.dojoApi.getDojos(), { initialValue: [] });
+
+  protected readonly dojos = rxResource({ stream: () => this.dojoApi.getDojos() });
 
   // El router los rellena con los parámetros de la URL que se llaman igual.
   readonly art = input<MartialArt | null, unknown>(null, { transform: oneOf(MARTIAL_ARTS) });
@@ -36,7 +38,7 @@ export class DojoSearch {
   readonly day = input<Weekday | null, unknown>(null, { transform: oneOf(WEEKDAYS) });
 
   protected readonly results = computed(() =>
-    filterDojos(this.dojos(), {
+    filterDojos(this.dojos.hasValue() ? this.dojos.value() : [], {
       art: this.art(),
       municipality: this.municipality(),
       age: this.age(),

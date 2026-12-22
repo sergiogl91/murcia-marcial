@@ -10,10 +10,27 @@
   (cleared)="clearFilters()"
 />
 
-<p role="status">{{ results().length }} {{ results().length === 1 ? 'dojo' : 'dojos' }}</p>
-
-<ul>
-  @for (dojo of results(); track dojo.id) {
-    <li><app-dojo-card [dojo]="dojo" /></li>
+<p role="status">
+  @if (dojos.isLoading()) {
+    Cargando dojos…
+  } @else if (dojos.hasValue()) {
+    {{ results().length }} {{ results().length === 1 ? 'dojo' : 'dojos' }}
   }
-</ul>
+</p>
+
+@if (dojos.isLoading()) {
+  <!-- El aviso de carga ya está arriba. -->
+} @else if (dojos.error()) {
+  <div class="message" role="alert">
+    <p>No hemos podido cargar los dojos. Comprueba tu conexión e inténtalo de nuevo.</p>
+    <button matButton="filled" type="button" (click)="dojos.reload()">Reintentar</button>
+  </div>
+} @else {
+  <ul>
+    @for (dojo of results(); track dojo.id) {
+      <li><app-dojo-card [dojo]="dojo" /></li>
+    } @empty {
+      <li class="message">Ningún dojo cumple todos los filtros. Prueba a quitar alguno.</li>
+    }
+  </ul>
+}

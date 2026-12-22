@@ -2,25 +2,38 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import axe from 'axe-core';
 import dojos from '../../../../public/data/dojos.json';
 import { routes } from '../../app.routes';
 
 describe('DojoSearch', () => {
-  async function open(url: string) {
+  async function start(url: string) {
     TestBed.configureTestingModule({
       providers: [provideRouter(routes, withComponentInputBinding()), provideHttpClientTesting()],
     });
     const harness = await RouterTestingHarness.create(url);
-    TestBed.inject(HttpTestingController).expectOne('data/dojos.json').flush(dojos);
-    await harness.fixture.whenStable();
-
     const page = harness.routeNativeElement!;
     return {
       page,
       router: TestBed.inject(Router),
+      http: TestBed.inject(HttpTestingController),
       stable: () => harness.fixture.whenStable(),
       names: () => [...page.querySelectorAll('h2')].map((h2) => h2.textContent),
+      status: () => page.querySelector('[role=status]')?.textContent?.trim(),
     };
+  }
+
+  async function open(url: string) {
+    const app = await start(url);
+    app.http.expectOne('data/dojos.json').flush(dojos);
+    await app.stable();
+    return app;
+  }
+
+  // jsdom no calcula colores, así que el contraste se revisa en un navegador real.
+  async function accessibilityErrors(page: HTMLElement) {
+    const { violations } = await axe.run(page, { rules: { 'color-contrast': { enabled: false } } });
+    return violations.map((violation) => violation.id);
   }
 
   it('sin filtros pinta una tarjeta por cada dojo', async () => {
@@ -39,7 +52,7 @@ describe('DojoSearch', () => {
   });
 
   it('guarda la edad en la URL sin perder los demás filtros', async () => {
-    const { page, router, stable, names } = await open('/?art=Judo');
+    const { page, router, stable, names, status } = await open('/?art=Judo');
     const age = page.querySelector('input')!;
     age.value = '4';
     age.dispatchEvent(new Event('input'));
@@ -47,7 +60,7 @@ describe('DojoSearch', () => {
 
     expect(router.url).toBe('/?art=Judo&age=4');
     expect(names()).toEqual(['Dojo Huerta Serena']);
-    expect(page.querySelector('[role=status]')?.textContent).toBe('1 dojo');
+    expect(status()).toBe('1 dojo');
   });
 
   it('al limpiar quita todos los filtros de la URL', async () => {
@@ -58,5 +71,42 @@ describe('DojoSearch', () => {
     expect(router.url).toBe('/');
     expect(names()).toHaveLength(dojos.length);
     expect(page.querySelector('input')!.value).toBe('');
+  });
+
+  it('avisa mientras carga', async () => {
+    const { http, stable, status } = await start('/');
+    expect(status()).toBe('Cargando dojos…');
+
+    http.expectOne('data/dojos.json').flush(dojos);
+    await stable();
+    expect(status()).toBe('15 dojos');
+  });
+
+  it('si falla la carga lo explica y permite reintentar', async () => {
+    const { page, http, stable, names } = await start('/');
+    http.expectOne('data/dojos.json').flush('', { status: 500, statusText: 'Error' });
+    await stable();
+    const alert = page.querySelector('[role=alert]')!;
+    expect(alert.textContent).toContain('No hemos podido cargar los dojos');
+    expect(await accessibilityErrors(page)).toEqual([]);
+
+    alert.querySelector('button')!.click();
+    TestBed.tick();
+    http.expectOne('data/dojos.json').flush(dojos);
+    await stable();
+    expect(page.querySelector('[role=alert]')).toBeNull();
+    expect(names()).toHaveLength(dojos.length);
+  });
+
+  it('avisa cuando ningún dojo cumple los filtros', async () => {
+    const { page, names, status } = await open('/?art=Aikido&age=3');
+    expect(names()).toEqual([]);
+    expect(status()).toBe('0 dojos');
+    expect(page.textContent).toContain('Ningún dojo cumple todos los filtros');
+  });
+
+  it('no tiene errores de accesibilidad detectables', async () => {
+    const { page } = await open('/');
+    expect(await accessibilityErrors(page)).toEqual([]);
   });
 });
