@@ -7,7 +7,8 @@
   <p role="status">Cargando dojo…</p>
 } @else if (dojo.error()) {
   <div class="message" role="alert">
-    <p>No hemos podido cargar el dojo. Comprueba tu conexión e inténtalo de nuevo.</p>
+    <h1>No hemos podido cargar el dojo</h1>
+    <p>Comprueba tu conexión e inténtalo de nuevo.</p>
     <button matButton="filled" type="button" (click)="dojo.reload()">Reintentar</button>
   </div>
 } @else if (dojo.hasValue()) {
@@ -66,5 +67,8 @@
     }
   </section>
 } @else {
-  <p class="message" role="alert">Este dojo no existe.</p>
+  <div class="message" role="alert">
+    <h1>Este dojo no existe</h1>
+    <p>Puede que el enlace esté mal escrito. Vuelve al buscador para ver todos los dojos.</p>
+  </div>
 }

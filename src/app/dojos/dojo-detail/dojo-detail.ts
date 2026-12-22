@@ -1,6 +1,7 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, effect, inject, input } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { MatButton } from '@angular/material/button';
+import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { AgeRangePipe } from '../age-range-pipe';
 import { ART_ILLUSTRATIONS } from '../art-illustrations';
@@ -39,4 +40,12 @@ export class DojoDetail {
   ]);
 
   protected readonly illustrations = ART_ILLUSTRATIONS;
+
+  constructor() {
+    const title = inject(Title);
+    effect(() => {
+      const name = this.dojo.hasValue() ? this.dojo.value().name : 'Ficha del dojo';
+      title.setTitle(`${name} · Murcia Marcial`);
+    });
+  }
 }

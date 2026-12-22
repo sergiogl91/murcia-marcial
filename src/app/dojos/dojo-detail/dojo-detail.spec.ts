@@ -29,6 +29,7 @@ describe('DojoDetail', () => {
   it('muestra el dojo de la URL', async () => {
     const { page } = await open('/dojos/grulla-gris');
     expect(page.querySelector('h1')?.textContent).toBe('Dojo Grulla Gris');
+    expect(document.title).toBe('Dojo Grulla Gris · Murcia Marcial');
     const text = (selector: string) =>
       [...page.querySelectorAll(selector)].map((element) => element.textContent?.trim());
 
@@ -51,7 +52,7 @@ describe('DojoDetail', () => {
 
   it('avisa si el dojo no existe', async () => {
     const { page } = await open('/dojos/patata');
-    expect(page.querySelector('[role=alert]')?.textContent).toBe('Este dojo no existe.');
+    expect(page.querySelector('[role=alert] h1')?.textContent).toBe('Este dojo no existe');
   });
 
   it('distingue un fallo de carga de un dojo que no existe', async () => {
@@ -64,5 +65,6 @@ describe('DojoDetail', () => {
   it('una ruta desconocida lleva al buscador', async () => {
     await start('/patata');
     expect(TestBed.inject(Router).url).toBe('/');
+    expect(document.title).toBe('Encuentra tu dojo · Murcia Marcial');
   });
 });
