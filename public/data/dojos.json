@@ -1,0 +1,562 @@
+[
+  {
+    "id": "grulla-gris",
+    "name": "Dojo Grulla Gris",
+    "municipality": "Murcia",
+    "description": "Hapkido para todas las edades, con grupos pequeños y mucho trabajo de caídas.",
+    "classes": [
+      {
+        "art": "Hapkido",
+        "day": "Martes",
+        "startTime": "17:30",
+        "endTime": "18:30",
+        "minAge": 6,
+        "maxAge": 12
+      },
+      {
+        "art": "Hapkido",
+        "day": "Jueves",
+        "startTime": "17:30",
+        "endTime": "18:30",
+        "minAge": 6,
+        "maxAge": 12
+      },
+      {
+        "art": "Hapkido",
+        "day": "Martes",
+        "startTime": "20:00",
+        "endTime": "21:30",
+        "minAge": 16,
+        "maxAge": null
+      },
+      {
+        "art": "Hapkido",
+        "day": "Jueves",
+        "startTime": "20:00",
+        "endTime": "21:30",
+        "minAge": 16,
+        "maxAge": null
+      }
+    ]
+  },
+  {
+    "id": "puente-de-bambu",
+    "name": "Puente de Bambú",
+    "municipality": "Murcia",
+    "description": "Aikido tranquilo, pensado para empezar desde cero a cualquier edad.",
+    "classes": [
+      {
+        "art": "Aikido",
+        "day": "Lunes",
+        "startTime": "19:00",
+        "endTime": "20:30",
+        "minAge": 14,
+        "maxAge": null
+      },
+      {
+        "art": "Aikido",
+        "day": "Miércoles",
+        "startTime": "19:00",
+        "endTime": "20:30",
+        "minAge": 14,
+        "maxAge": null
+      },
+      {
+        "art": "Aikido",
+        "day": "Sábado",
+        "startTime": "10:00",
+        "endTime": "11:30",
+        "minAge": 14,
+        "maxAge": null
+      }
+    ]
+  },
+  {
+    "id": "nudo-blanco",
+    "name": "Academia Nudo Blanco",
+    "municipality": "Murcia",
+    "description": "Jiu-jitsu brasileño con grupo infantil y clases de adultos por la mañana.",
+    "classes": [
+      {
+        "art": "Jiu-jitsu brasileño",
+        "day": "Lunes",
+        "startTime": "09:30",
+        "endTime": "11:00",
+        "minAge": 16,
+        "maxAge": null
+      },
+      {
+        "art": "Jiu-jitsu brasileño",
+        "day": "Miércoles",
+        "startTime": "09:30",
+        "endTime": "11:00",
+        "minAge": 16,
+        "maxAge": null
+      },
+      {
+        "art": "Jiu-jitsu brasileño",
+        "day": "Viernes",
+        "startTime": "09:30",
+        "endTime": "11:00",
+        "minAge": 16,
+        "maxAge": null
+      },
+      {
+        "art": "Jiu-jitsu brasileño",
+        "day": "Martes",
+        "startTime": "17:00",
+        "endTime": "18:00",
+        "minAge": 7,
+        "maxAge": 13
+      },
+      {
+        "art": "Jiu-jitsu brasileño",
+        "day": "Jueves",
+        "startTime": "17:00",
+        "endTime": "18:00",
+        "minAge": 7,
+        "maxAge": 13
+      }
+    ]
+  },
+  {
+    "id": "marea-alta",
+    "name": "Dojo Marea Alta",
+    "municipality": "Cartagena",
+    "description": "Judo para familias: los peques y los mayores entrenan la misma tarde.",
+    "classes": [
+      {
+        "art": "Judo",
+        "day": "Lunes",
+        "startTime": "17:30",
+        "endTime": "18:30",
+        "minAge": 5,
+        "maxAge": 11
+      },
+      {
+        "art": "Judo",
+        "day": "Miércoles",
+        "startTime": "17:30",
+        "endTime": "18:30",
+        "minAge": 5,
+        "maxAge": 11
+      },
+      {
+        "art": "Judo",
+        "day": "Lunes",
+        "startTime": "18:45",
+        "endTime": "20:00",
+        "minAge": 12,
+        "maxAge": null
+      },
+      {
+        "art": "Judo",
+        "day": "Miércoles",
+        "startTime": "18:45",
+        "endTime": "20:00",
+        "minAge": 12,
+        "maxAge": null
+      }
+    ]
+  },
+  {
+    "id": "faro-rojo",
+    "name": "Gimnasio Faro Rojo",
+    "municipality": "Cartagena",
+    "description": "Kickboxing recreativo, sin contacto fuerte y con buen ambiente.",
+    "classes": [
+      {
+        "art": "Kickboxing",
+        "day": "Martes",
+        "startTime": "20:30",
+        "endTime": "21:30",
+        "minAge": 16,
+        "maxAge": null
+      },
+      {
+        "art": "Kickboxing",
+        "day": "Jueves",
+        "startTime": "20:30",
+        "endTime": "21:30",
+        "minAge": 16,
+        "maxAge": null
+      },
+      {
+        "art": "Kickboxing",
+        "day": "Sábado",
+        "startTime": "11:00",
+        "endTime": "12:00",
+        "minAge": 16,
+        "maxAge": null
+      }
+    ]
+  },
+  {
+    "id": "siete-olas",
+    "name": "Escuela Siete Olas",
+    "municipality": "San Javier",
+    "description": "Taekwondo para niños y adolescentes, con exhibiciones cada trimestre.",
+    "classes": [
+      {
+        "art": "Taekwondo",
+        "day": "Martes",
+        "startTime": "17:00",
+        "endTime": "18:00",
+        "minAge": 6,
+        "maxAge": 10
+      },
+      {
+        "art": "Taekwondo",
+        "day": "Jueves",
+        "startTime": "17:00",
+        "endTime": "18:00",
+        "minAge": 6,
+        "maxAge": 10
+      },
+      {
+        "art": "Taekwondo",
+        "day": "Martes",
+        "startTime": "18:00",
+        "endTime": "19:15",
+        "minAge": 11,
+        "maxAge": 17
+      },
+      {
+        "art": "Taekwondo",
+        "day": "Jueves",
+        "startTime": "18:00",
+        "endTime": "19:15",
+        "minAge": 11,
+        "maxAge": 17
+      }
+    ]
+  },
+  {
+    "id": "sol-de-piedra",
+    "name": "Dojo Sol de Piedra",
+    "municipality": "Lorca",
+    "description": "Kárate tradicional, con especial atención a la técnica y las katas.",
+    "classes": [
+      {
+        "art": "Kárate",
+        "day": "Lunes",
+        "startTime": "18:00",
+        "endTime": "19:00",
+        "minAge": 6,
+        "maxAge": 13
+      },
+      {
+        "art": "Kárate",
+        "day": "Miércoles",
+        "startTime": "18:00",
+        "endTime": "19:00",
+        "minAge": 6,
+        "maxAge": 13
+      },
+      {
+        "art": "Kárate",
+        "day": "Lunes",
+        "startTime": "19:15",
+        "endTime": "20:45",
+        "minAge": 14,
+        "maxAge": null
+      },
+      {
+        "art": "Kárate",
+        "day": "Miércoles",
+        "startTime": "19:15",
+        "endTime": "20:45",
+        "minAge": 14,
+        "maxAge": null
+      }
+    ]
+  },
+  {
+    "id": "torre-del-tigre",
+    "name": "Torre del Tigre",
+    "municipality": "Lorca",
+    "description": "Kickboxing y jiu-jitsu brasileño bajo el mismo techo.",
+    "classes": [
+      {
+        "art": "Kickboxing",
+        "day": "Lunes",
+        "startTime": "20:00",
+        "endTime": "21:00",
+        "minAge": 16,
+        "maxAge": null
+      },
+      {
+        "art": "Kickboxing",
+        "day": "Miércoles",
+        "startTime": "20:00",
+        "endTime": "21:00",
+        "minAge": 16,
+        "maxAge": null
+      },
+      {
+        "art": "Jiu-jitsu brasileño",
+        "day": "Martes",
+        "startTime": "20:00",
+        "endTime": "21:30",
+        "minAge": 16,
+        "maxAge": null
+      },
+      {
+        "art": "Jiu-jitsu brasileño",
+        "day": "Jueves",
+        "startTime": "20:00",
+        "endTime": "21:30",
+        "minAge": 16,
+        "maxAge": null
+      }
+    ]
+  },
+  {
+    "id": "cometa-azul",
+    "name": "Escuela Cometa Azul",
+    "municipality": "Molina de Segura",
+    "description": "Taekwondo infantil y clases para padres a la misma hora.",
+    "classes": [
+      {
+        "art": "Taekwondo",
+        "day": "Lunes",
+        "startTime": "17:30",
+        "endTime": "18:30",
+        "minAge": 5,
+        "maxAge": 12
+      },
+      {
+        "art": "Taekwondo",
+        "day": "Miércoles",
+        "startTime": "17:30",
+        "endTime": "18:30",
+        "minAge": 5,
+        "maxAge": 12
+      },
+      {
+        "art": "Taekwondo",
+        "day": "Lunes",
+        "startTime": "17:30",
+        "endTime": "18:30",
+        "minAge": 18,
+        "maxAge": null
+      },
+      {
+        "art": "Taekwondo",
+        "day": "Miércoles",
+        "startTime": "17:30",
+        "endTime": "18:30",
+        "minAge": 18,
+        "maxAge": null
+      }
+    ]
+  },
+  {
+    "id": "raiz-y-viento",
+    "name": "Raíz y Viento",
+    "municipality": "Molina de Segura",
+    "description": "Hapkido y defensa personal, también los sábados por la mañana.",
+    "classes": [
+      {
+        "art": "Hapkido",
+        "day": "Martes",
+        "startTime": "19:30",
+        "endTime": "21:00",
+        "minAge": 15,
+        "maxAge": null
+      },
+      {
+        "art": "Hapkido",
+        "day": "Jueves",
+        "startTime": "19:30",
+        "endTime": "21:00",
+        "minAge": 15,
+        "maxAge": null
+      },
+      {
+        "art": "Hapkido",
+        "day": "Sábado",
+        "startTime": "10:30",
+        "endTime": "12:00",
+        "minAge": 12,
+        "maxAge": null
+      }
+    ]
+  },
+  {
+    "id": "huerta-serena",
+    "name": "Dojo Huerta Serena",
+    "municipality": "Alcantarilla",
+    "description": "Judo desde los cuatro años, a través del juego.",
+    "classes": [
+      {
+        "art": "Judo",
+        "day": "Martes",
+        "startTime": "17:00",
+        "endTime": "17:45",
+        "minAge": 4,
+        "maxAge": 7
+      },
+      {
+        "art": "Judo",
+        "day": "Jueves",
+        "startTime": "17:00",
+        "endTime": "17:45",
+        "minAge": 4,
+        "maxAge": 7
+      },
+      {
+        "art": "Judo",
+        "day": "Martes",
+        "startTime": "18:00",
+        "endTime": "19:00",
+        "minAge": 8,
+        "maxAge": 14
+      },
+      {
+        "art": "Judo",
+        "day": "Jueves",
+        "startTime": "18:00",
+        "endTime": "19:00",
+        "minAge": 8,
+        "maxAge": 14
+      }
+    ]
+  },
+  {
+    "id": "cala-del-dragon",
+    "name": "Cala del Dragón",
+    "municipality": "Águilas",
+    "description": "Kárate para todas las edades, a un paso del mar.",
+    "classes": [
+      {
+        "art": "Kárate",
+        "day": "Martes",
+        "startTime": "18:00",
+        "endTime": "19:00",
+        "minAge": 7,
+        "maxAge": 14
+      },
+      {
+        "art": "Kárate",
+        "day": "Jueves",
+        "startTime": "18:00",
+        "endTime": "19:00",
+        "minAge": 7,
+        "maxAge": 14
+      },
+      {
+        "art": "Kárate",
+        "day": "Viernes",
+        "startTime": "19:00",
+        "endTime": "20:30",
+        "minAge": 15,
+        "maxAge": null
+      }
+    ]
+  },
+  {
+    "id": "almendro-en-flor",
+    "name": "Almendro en Flor",
+    "municipality": "Cieza",
+    "description": "Aikido y judo en grupos reducidos.",
+    "classes": [
+      {
+        "art": "Aikido",
+        "day": "Martes",
+        "startTime": "20:00",
+        "endTime": "21:15",
+        "minAge": 16,
+        "maxAge": null
+      },
+      {
+        "art": "Aikido",
+        "day": "Jueves",
+        "startTime": "20:00",
+        "endTime": "21:15",
+        "minAge": 16,
+        "maxAge": null
+      },
+      {
+        "art": "Judo",
+        "day": "Lunes",
+        "startTime": "17:30",
+        "endTime": "18:30",
+        "minAge": 6,
+        "maxAge": 12
+      },
+      {
+        "art": "Judo",
+        "day": "Miércoles",
+        "startTime": "17:30",
+        "endTime": "18:30",
+        "minAge": 6,
+        "maxAge": 12
+      }
+    ]
+  },
+  {
+    "id": "piedra-lunar",
+    "name": "Dojo Piedra Lunar",
+    "municipality": "Caravaca de la Cruz",
+    "description": "Kárate y taekwondo para quien quiera probar las dos.",
+    "classes": [
+      {
+        "art": "Kárate",
+        "day": "Lunes",
+        "startTime": "18:00",
+        "endTime": "19:00",
+        "minAge": 8,
+        "maxAge": null
+      },
+      {
+        "art": "Kárate",
+        "day": "Miércoles",
+        "startTime": "18:00",
+        "endTime": "19:00",
+        "minAge": 8,
+        "maxAge": null
+      },
+      {
+        "art": "Taekwondo",
+        "day": "Viernes",
+        "startTime": "18:00",
+        "endTime": "19:30",
+        "minAge": 8,
+        "maxAge": null
+      }
+    ]
+  },
+  {
+    "id": "lobo-del-altiplano",
+    "name": "Lobo del Altiplano",
+    "municipality": "Yecla",
+    "description": "Jiu-jitsu brasileño para adultos, con una clase abierta los sábados.",
+    "classes": [
+      {
+        "art": "Jiu-jitsu brasileño",
+        "day": "Lunes",
+        "startTime": "20:30",
+        "endTime": "22:00",
+        "minAge": 16,
+        "maxAge": null
+      },
+      {
+        "art": "Jiu-jitsu brasileño",
+        "day": "Miércoles",
+        "startTime": "20:30",
+        "endTime": "22:00",
+        "minAge": 16,
+        "maxAge": null
+      },
+      {
+        "art": "Jiu-jitsu brasileño",
+        "day": "Sábado",
+        "startTime": "11:00",
+        "endTime": "12:30",
+        "minAge": 16,
+        "maxAge": null
+      }
+    ]
+  }
+]
