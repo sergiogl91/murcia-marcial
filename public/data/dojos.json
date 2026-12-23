@@ -384,6 +384,86 @@
     ]
   },
   {
+    "id": "garza-dormida",
+    "name": "Garza Dormida",
+    "municipality": "Ceutí",
+    "description": "Hapkido a ritmo pausado, con un grupo infantil y otro de adultos.",
+    "classes": [
+      {
+        "art": "Hapkido",
+        "day": "Lunes",
+        "startTime": "17:30",
+        "endTime": "18:30",
+        "minAge": 8,
+        "maxAge": 13
+      },
+      {
+        "art": "Hapkido",
+        "day": "Lunes",
+        "startTime": "19:30",
+        "endTime": "21:00",
+        "minAge": 14,
+        "maxAge": null
+      },
+      {
+        "art": "Hapkido",
+        "day": "Miércoles",
+        "startTime": "17:30",
+        "endTime": "18:30",
+        "minAge": 8,
+        "maxAge": 13
+      },
+      {
+        "art": "Hapkido",
+        "day": "Miércoles",
+        "startTime": "19:30",
+        "endTime": "21:00",
+        "minAge": 14,
+        "maxAge": null
+      }
+    ]
+  },
+  {
+    "id": "noria-de-papel",
+    "name": "Dojo Noria de Papel",
+    "municipality": "Lorquí",
+    "description": "Kárate para empezar de cero a cualquier edad, con grupos por nivel.",
+    "classes": [
+      {
+        "art": "Kárate",
+        "day": "Martes",
+        "startTime": "18:00",
+        "endTime": "19:00",
+        "minAge": 7,
+        "maxAge": 12
+      },
+      {
+        "art": "Kárate",
+        "day": "Martes",
+        "startTime": "19:15",
+        "endTime": "20:30",
+        "minAge": 13,
+        "maxAge": null
+      },
+      {
+        "art": "Kárate",
+        "day": "Jueves",
+        "startTime": "18:00",
+        "endTime": "19:00",
+        "minAge": 7,
+        "maxAge": 12
+      },
+      {
+        "art": "Kárate",
+        "day": "Jueves",
+        "startTime": "19:15",
+        "endTime": "20:30",
+        "minAge": 13,
+        "maxAge": null
+      }
+    ]
+  },
+  {
     "id": "huerta-serena",
     "name": "Dojo Huerta Serena",
     "municipality": "Alcantarilla",
