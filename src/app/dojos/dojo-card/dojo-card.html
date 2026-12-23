@@ -10,14 +10,9 @@
     <h2>
       <a [routerLink]="['/dojos', dojo().id]" queryParamsHandling="preserve">{{ dojo().name }}</a>
     </h2>
-    <p>{{ arts().join(' y ') }}</p>
+    <p>{{ dojo().municipality }}</p>
 
-    <p class="summary">
-      <span>{{ dojo().municipality }}</span>
-      @if (ages(); as ages) {
-        <span>{{ ages | ageRange }}</span>
-      }
-    </p>
+    <app-dojo-tags [classes]="dojo().classes" />
 
     <!-- Las letras son para verlas; un lector de pantalla lee los días completos. -->
     <p class="visually-hidden">Días con clase: {{ classDays() }}</p>

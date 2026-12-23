@@ -1,12 +1,12 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AgeRangePipe } from '../age-range-pipe';
 import { ART_ILLUSTRATIONS } from '../art-illustrations';
-import { agesOf, artsOf } from '../class-summary';
+import { artsOf } from '../class-summary';
 import { Dojo, WEEKDAYS } from '../dojo';
+import { DojoTags } from '../dojo-tags/dojo-tags';
 
 @Component({
-  imports: [AgeRangePipe, RouterLink],
+  imports: [DojoTags, RouterLink],
   selector: 'app-dojo-card',
   styleUrl: './dojo-card.scss',
   templateUrl: './dojo-card.html',
@@ -31,6 +31,4 @@ export class DojoCard {
       .map((day) => day.name)
       .join(', '),
   );
-
-  protected readonly ages = computed(() => agesOf(this.dojo().classes));
 }

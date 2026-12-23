@@ -33,7 +33,7 @@ describe('DojoDetail', () => {
     const text = (selector: string) =>
       [...page.querySelectorAll(selector)].map((element) => element.textContent?.trim());
 
-    expect(text('.tags li')).toEqual(['Hapkido', 'Desde 6 años', 'Origen: Corea']);
+    expect(text('app-dojo-tags li')).toEqual(['Hapkido', 'Desde 6 años', 'Origen: Corea']);
     expect(text('h3')).toEqual(['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']);
     expect(text('section.empty h3')).toEqual(['Lunes', 'Miércoles', 'Viernes', 'Sábado']);
     expect(text('.week li')[0]).toContain('17:30–18:30');
@@ -45,7 +45,9 @@ describe('DojoDetail', () => {
 
   it('no repite el país si las dos artes vienen del mismo', async () => {
     const { page } = await open('/dojos/almendro-en-flor');
-    const tags = [...page.querySelectorAll('.tags li')].map((tag) => tag.textContent?.trim());
+    const tags = [...page.querySelectorAll('app-dojo-tags li')].map((tag) =>
+      tag.textContent?.trim(),
+    );
     expect(tags.filter((tag) => tag?.startsWith('Origen'))).toEqual(['Origen: Japón']);
     expect(page.querySelectorAll('.illustrations img').length).toBe(2);
   });

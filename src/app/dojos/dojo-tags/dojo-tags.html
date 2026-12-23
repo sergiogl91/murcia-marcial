@@ -1,0 +1,11 @@
+<ul>
+  @for (art of arts(); track art) {
+    <li class="art">{{ art }}</li>
+  }
+  @if (ages(); as ages) {
+    <li>{{ ages | ageRange }}</li>
+  }
+  @for (country of origins(); track country.name) {
+    <li><img [src]="country.icon" alt="" width="18" height="18" />Origen: {{ country.name }}</li>
+  }
+</ul>

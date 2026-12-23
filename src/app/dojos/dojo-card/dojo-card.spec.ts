@@ -30,20 +30,22 @@ describe('DojoCard', () => {
     return fixture.nativeElement as HTMLElement;
   }
 
-  it('resume el dojo: nombre, artes, municipio, edades y días', async () => {
+  it('resume el dojo: nombre, municipio, etiquetas y días', async () => {
     const element = await render(dojo);
+    const tags = [...element.querySelectorAll('app-dojo-tags li')].map((tag) =>
+      tag.textContent?.trim(),
+    );
     const active = [...element.querySelectorAll('.days .active')].map((day) => day.textContent);
 
     expect(element.querySelector('h2')?.textContent?.trim()).toBe('Dojo de Prueba');
-    expect(element.textContent).toContain('Judo y Hapkido');
     expect(element.textContent).toContain('Murcia');
-    expect(element.textContent).toContain('Desde 6 años');
+    expect(tags).toEqual(['Judo', 'Hapkido', 'Desde 6 años', 'Origen: Japón', 'Origen: Corea']);
     expect(element.textContent).toContain('Días con clase: Lunes, Martes');
     expect(active).toEqual(['L', 'M']);
   });
 
   it('muestra un dibujo por cada arte marcial', async () => {
-    const images = [...(await render(dojo)).querySelectorAll('img')];
+    const images = [...(await render(dojo)).querySelectorAll('.illustrations img')];
     expect(images.map((img) => img.getAttribute('src'))).toEqual([
       'illustrations/judo.svg',
       'illustrations/hapkido.svg',

@@ -5,13 +5,13 @@ import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { AgeRangePipe } from '../age-range-pipe';
 import { ART_ILLUSTRATIONS } from '../art-illustrations';
-import { ART_ORIGINS } from '../art-origins';
-import { agesOf, artsOf } from '../class-summary';
+import { artsOf } from '../class-summary';
 import { DojoApi } from '../dojo-api';
+import { DojoTags } from '../dojo-tags/dojo-tags';
 import { weeklySchedule } from '../weekly-schedule';
 
 @Component({
-  imports: [AgeRangePipe, MatButton, RouterLink],
+  imports: [AgeRangePipe, DojoTags, MatButton, RouterLink],
   selector: 'app-dojo-detail',
   styleUrl: './dojo-detail.scss',
   templateUrl: './dojo-detail.html',
@@ -32,12 +32,7 @@ export class DojoDetail {
     this.dojo.hasValue() ? this.dojo.value().classes : [],
   );
   protected readonly schedule = computed(() => weeklySchedule(this.classes()));
-  protected readonly ages = computed(() => agesOf(this.classes()));
   protected readonly arts = computed(() => artsOf(this.classes()));
-  // Dos artes del mismo país dan una sola etiqueta.
-  protected readonly origins = computed(() => [
-    ...new Set(this.arts().map((art) => ART_ORIGINS[art])),
-  ]);
 
   protected readonly illustrations = ART_ILLUSTRATIONS;
 
