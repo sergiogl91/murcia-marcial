@@ -1,4 +1,4 @@
-// Convierte lo que venga (de la URL o de un <select>) en una lista solo con opciones válidas.
+// Convierte lo que venga en la URL en una lista solo con opciones válidas.
 export const manyOf =
   <T>(options: readonly T[]) =>
   (value: unknown): T[] => {

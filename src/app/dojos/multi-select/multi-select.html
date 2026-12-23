@@ -1,0 +1,19 @@
+<button #button type="button" [attr.aria-expanded]="open()" (click)="open.set(!open())">
+  <span>{{ label() }}</span>
+  <span class="value">{{ summary() }}</span>
+</button>
+
+@if (open()) {
+  <div class="options" role="group" [attr.aria-label]="label()">
+    @for (option of options(); track option) {
+      <label>
+        <input
+          type="checkbox"
+          [checked]="selected().includes(option)"
+          (change)="toggleOption(option)"
+        />
+        {{ option }}
+      </label>
+    }
+  </div>
+}

@@ -8,9 +8,11 @@ import {
   weekdayLetter,
   WEEKDAYS,
 } from '../dojo';
-import { manyOf, toggle } from '../selection';
+import { MultiSelect } from '../multi-select/multi-select';
+import { toggle } from '../selection';
 
 @Component({
+  imports: [MultiSelect],
   selector: 'app-dojo-filters',
   styleUrl: './dojo-filters.scss',
   templateUrl: './dojo-filters.html',
@@ -25,8 +27,6 @@ export class DojoFilters {
   protected readonly municipalities = MUNICIPALITIES;
   protected readonly weekdays = WEEKDAYS;
 
-  protected readonly toArts = manyOf(MARTIAL_ARTS);
-  protected readonly toMunicipalities = manyOf(MUNICIPALITIES);
   protected readonly weekdayLetter = weekdayLetter;
 
   protected toggleDay(day: Weekday): void {

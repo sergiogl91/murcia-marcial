@@ -74,17 +74,27 @@ describe('DojoSearch', () => {
     expect(status()).toBe('1 dojo');
   });
 
-  it('elegir una opción la guarda en la URL y volver a «Todas» la quita', async () => {
+  it('las casillas suman artes a la URL y al quitarlas vuelve a buscar en todas', async () => {
     const { page, router, stable } = await open('/?day=Lunes');
-    const art = page.querySelector('select')!;
-
-    art.value = 'Judo';
-    art.dispatchEvent(new Event('change'));
+    const arts = page.querySelector('app-multi-select')!;
+    arts.querySelector('button')!.click();
     await stable();
-    expect(router.url).toBe('/?day=Lunes&art=Judo');
+    expect(await accessibilityErrors(page)).toEqual([]);
 
-    art.value = '';
-    art.dispatchEvent(new Event('change'));
+    const art = (name: string) =>
+      [...arts.querySelectorAll('label')].find((l) => l.textContent?.trim() === name)!;
+    art('Judo').click();
+    await stable();
+    art('Aikido').click();
+    await stable();
+    expect(router.parseUrl(router.url).queryParams).toEqual({
+      day: 'Lunes',
+      art: ['Judo', 'Aikido'],
+    });
+
+    art('Judo').click();
+    await stable();
+    art('Aikido').click();
     await stable();
     expect(router.url).toBe('/?day=Lunes');
   });

@@ -1,26 +1,12 @@
 <search aria-label="Filtrar dojos">
-  <label>
-    Arte marcial
-    <select #artSelect (change)="art.set(toArts(artSelect.value))">
-      <option value="" [selected]="art().length === 0">Todas</option>
-      @for (option of arts; track option) {
-        <option [value]="option" [selected]="art().includes(option)">{{ option }}</option>
-      }
-    </select>
-  </label>
+  <app-multi-select label="Artes marciales" emptyText="Todas" [options]="arts" [(selected)]="art" />
 
-  <label>
-    Municipio
-    <select
-      #municipalitySelect
-      (change)="municipality.set(toMunicipalities(municipalitySelect.value))"
-    >
-      <option value="" [selected]="municipality().length === 0">Todos</option>
-      @for (option of municipalities; track option) {
-        <option [value]="option" [selected]="municipality().includes(option)">{{ option }}</option>
-      }
-    </select>
-  </label>
+  <app-multi-select
+    label="Municipios"
+    emptyText="Todos"
+    [options]="municipalities"
+    [(selected)]="municipality"
+  />
 
   <label>
     Edad del alumno

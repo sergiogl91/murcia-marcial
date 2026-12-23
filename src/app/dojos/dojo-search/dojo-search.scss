@@ -45,6 +45,8 @@ app-dojo-filters {
 
 // Reserva el hueco para que nada salte cuando llega el mapa.
 .map {
+  // Encierra las capas de Leaflet para que no tapen los desplegables de los filtros.
+  isolation: isolate;
   height: max(22rem, 65dvh);
 }
 
