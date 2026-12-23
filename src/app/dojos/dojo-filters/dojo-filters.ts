@@ -1,6 +1,14 @@
 import { Component, model } from '@angular/core';
-import { MARTIAL_ARTS, MartialArt, MUNICIPALITIES, Municipality, Weekday, WEEKDAYS } from '../dojo';
-import { manyOf } from '../selection';
+import {
+  MARTIAL_ARTS,
+  MartialArt,
+  MUNICIPALITIES,
+  Municipality,
+  Weekday,
+  weekdayLetter,
+  WEEKDAYS,
+} from '../dojo';
+import { manyOf, toggle } from '../selection';
 
 @Component({
   selector: 'app-dojo-filters',
@@ -19,7 +27,11 @@ export class DojoFilters {
 
   protected readonly toArts = manyOf(MARTIAL_ARTS);
   protected readonly toMunicipalities = manyOf(MUNICIPALITIES);
-  protected readonly toWeekdays = manyOf(WEEKDAYS);
+  protected readonly weekdayLetter = weekdayLetter;
+
+  protected toggleDay(day: Weekday): void {
+    this.day.update((days) => toggle(days, day));
+  }
 
   protected setAge(text: string): void {
     this.age.set(text === '' ? null : Number(text));

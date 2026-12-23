@@ -74,10 +74,9 @@ describe('DojoSearch', () => {
     expect(status()).toBe('1 dojo');
   });
 
-  it('elegir una opción la guarda en la URL, y la URL marca la opción', async () => {
+  it('elegir una opción la guarda en la URL y volver a «Todas» la quita', async () => {
     const { page, router, stable } = await open('/?day=Lunes');
-    const [art, , day] = page.querySelectorAll('select');
-    expect(day.value).toBe('Lunes');
+    const art = page.querySelector('select')!;
 
     art.value = 'Judo';
     art.dispatchEvent(new Event('change'));
@@ -88,6 +87,28 @@ describe('DojoSearch', () => {
     art.dispatchEvent(new Event('change'));
     await stable();
     expect(router.url).toBe('/?day=Lunes');
+  });
+
+  it('los días se suman y se quitan pulsando sus botones', async () => {
+    const { page, router, stable } = await open('/?day=Lunes');
+    const day = (name: string) =>
+      page.querySelector<HTMLButtonElement>(`app-dojo-filters button[aria-label=${name}]`)!;
+    const pressed = () =>
+      [...page.querySelectorAll('app-dojo-filters [aria-pressed=true]')].map((b) => b.ariaLabel);
+    expect(pressed()).toEqual(['Lunes']);
+
+    day('Martes').click();
+    await stable();
+    expect(router.url).toBe('/?day=Lunes&day=Martes');
+    expect(pressed()).toEqual(['Lunes', 'Martes']);
+
+    day('Lunes').click();
+    await stable();
+    expect(router.url).toBe('/?day=Martes');
+
+    day('Martes').click();
+    await stable();
+    expect(router.url).toBe('/');
   });
 
   it('el botón de filtros dice cuántos hay puestos y si el panel está abierto', async () => {

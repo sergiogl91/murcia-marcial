@@ -29,6 +29,9 @@ export type MartialArt = (typeof MARTIAL_ARTS)[number];
 export type Municipality = (typeof MUNICIPALITIES)[number];
 export type Weekday = (typeof WEEKDAYS)[number];
 
+// En los calendarios en español, X es miércoles: la M ya es martes.
+export const weekdayLetter = (day: Weekday): string => (day === 'Miércoles' ? 'X' : day[0]);
+
 export interface DojoClass {
   // El arte va en la clase y no en el dojo porque un dojo puede enseñar varias.
   art: MartialArt;

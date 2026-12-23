@@ -35,13 +35,20 @@
     />
   </label>
 
-  <label>
-    Día
-    <select #daySelect (change)="day.set(toWeekdays(daySelect.value))">
-      <option value="" [selected]="day().length === 0">Cualquiera</option>
+  <div class="field" role="group" aria-labelledby="days-label">
+    <span id="days-label">Días</span>
+    <div class="days">
       @for (option of weekdays; track option) {
-        <option [value]="option" [selected]="day().includes(option)">{{ option }}</option>
+        <button
+          type="button"
+          [title]="option"
+          [attr.aria-label]="option"
+          [attr.aria-pressed]="day().includes(option)"
+          (click)="toggleDay(option)"
+        >
+          {{ weekdayLetter(option) }}
+        </button>
       }
-    </select>
-  </label>
+    </div>
+  </div>
 </search>
