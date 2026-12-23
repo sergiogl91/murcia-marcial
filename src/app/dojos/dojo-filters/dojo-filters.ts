@@ -1,6 +1,6 @@
 import { Component, model } from '@angular/core';
 import { MARTIAL_ARTS, MartialArt, MUNICIPALITIES, Municipality, Weekday, WEEKDAYS } from '../dojo';
-import { oneOf } from '../one-of';
+import { manyOf } from '../selection';
 
 @Component({
   selector: 'app-dojo-filters',
@@ -8,18 +8,18 @@ import { oneOf } from '../one-of';
   templateUrl: './dojo-filters.html',
 })
 export class DojoFilters {
-  readonly art = model.required<MartialArt | null>();
-  readonly municipality = model.required<Municipality | null>();
+  readonly art = model.required<MartialArt[]>();
+  readonly municipality = model.required<Municipality[]>();
   readonly age = model.required<number | null>();
-  readonly day = model.required<Weekday | null>();
+  readonly day = model.required<Weekday[]>();
 
   protected readonly arts = MARTIAL_ARTS;
   protected readonly municipalities = MUNICIPALITIES;
   protected readonly weekdays = WEEKDAYS;
 
-  protected readonly toArt = oneOf(MARTIAL_ARTS);
-  protected readonly toMunicipality = oneOf(MUNICIPALITIES);
-  protected readonly toWeekday = oneOf(WEEKDAYS);
+  protected readonly toArts = manyOf(MARTIAL_ARTS);
+  protected readonly toMunicipalities = manyOf(MUNICIPALITIES);
+  protected readonly toWeekdays = manyOf(WEEKDAYS);
 
   protected setAge(text: string): void {
     this.age.set(text === '' ? null : Number(text));

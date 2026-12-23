@@ -1,10 +1,10 @@
 <search aria-label="Filtrar dojos">
   <label>
     Arte marcial
-    <select #artSelect (change)="art.set(toArt(artSelect.value))">
-      <option value="" [selected]="art() === null">Todas</option>
+    <select #artSelect (change)="art.set(toArts(artSelect.value))">
+      <option value="" [selected]="art().length === 0">Todas</option>
       @for (option of arts; track option) {
-        <option [value]="option" [selected]="option === art()">{{ option }}</option>
+        <option [value]="option" [selected]="art().includes(option)">{{ option }}</option>
       }
     </select>
   </label>
@@ -13,11 +13,11 @@
     Municipio
     <select
       #municipalitySelect
-      (change)="municipality.set(toMunicipality(municipalitySelect.value))"
+      (change)="municipality.set(toMunicipalities(municipalitySelect.value))"
     >
-      <option value="" [selected]="municipality() === null">Todos</option>
+      <option value="" [selected]="municipality().length === 0">Todos</option>
       @for (option of municipalities; track option) {
-        <option [value]="option" [selected]="option === municipality()">{{ option }}</option>
+        <option [value]="option" [selected]="municipality().includes(option)">{{ option }}</option>
       }
     </select>
   </label>
@@ -37,10 +37,10 @@
 
   <label>
     Día
-    <select #daySelect (change)="day.set(toWeekday(daySelect.value))">
-      <option value="" [selected]="day() === null">Cualquiera</option>
+    <select #daySelect (change)="day.set(toWeekdays(daySelect.value))">
+      <option value="" [selected]="day().length === 0">Cualquiera</option>
       @for (option of weekdays; track option) {
-        <option [value]="option" [selected]="option === day()">{{ option }}</option>
+        <option [value]="option" [selected]="day().includes(option)">{{ option }}</option>
       }
     </select>
   </label>

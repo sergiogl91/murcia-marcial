@@ -49,6 +49,14 @@ describe('DojoSearch', () => {
     expect(names()).toEqual(['Dojo Marea Alta', 'Almendro en Flor']);
   });
 
+  it('admite varios valores del mismo filtro en la URL', async () => {
+    const { names, button } = await open('/?municipality=Lorca&municipality=Yecla');
+    const expected = dojos.filter((dojo) => ['Lorca', 'Yecla'].includes(dojo.municipality));
+    expect(names()).toEqual(expected.map((dojo) => dojo.name));
+    // Se cuentan filtros usados, no valores elegidos.
+    expect(button('Filtros (1)')).toBeDefined();
+  });
+
   it('ignora los valores de la URL que no existen', async () => {
     const { names } = await open('/?art=Patata&age=abc');
     expect(names()).toHaveLength(dojos.length);
@@ -164,6 +172,17 @@ describe('DojoSearch', () => {
     expect(cartagena().ariaPressed).toBe('true');
     // Los demás municipios siguen en el mapa para poder cambiar.
     expect(total()).toBe(judoDojos.length);
+
+    // Un segundo municipio se suma al primero.
+    const other = markers().find((b) => b.title !== 'Cartagena')!;
+    other.click();
+    await stable();
+    expect(router.parseUrl(router.url).queryParams['municipality']).toEqual([
+      'Cartagena',
+      other.title,
+    ]);
+    other.click();
+    await stable();
 
     cartagena().click();
     await stable();

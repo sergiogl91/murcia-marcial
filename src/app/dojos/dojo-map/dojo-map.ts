@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import * as leaflet from 'leaflet';
 import { Dojo, MUNICIPALITIES, Municipality } from '../dojo';
+import { toggle } from '../selection';
 import { MUNICIPALITY_LOCATIONS } from './municipality-locations';
 
 const MARKER_SIZE = 32;
@@ -25,7 +26,7 @@ const MARKER_SIZE = 32;
 })
 export class DojoMap {
   readonly dojos = input.required<Dojo[]>();
-  readonly municipality = model<Municipality | null>(null);
+  readonly municipality = model<Municipality[]>([]);
 
   private readonly container = viewChild.required<ElementRef<HTMLElement>>('container');
   private readonly buttons = new Map(
@@ -85,7 +86,7 @@ export class DojoMap {
     button.type = 'button';
     button.title = municipality;
     button.addEventListener('click', () =>
-      this.municipality.update((current) => (current === municipality ? null : municipality)),
+      this.municipality.update((current) => toggle(current, municipality)),
     );
     // Sin esto, un doble clic en el marcador también haría zoom.
     leaflet.DomEvent.disableClickPropagation(button);
@@ -98,7 +99,7 @@ export class DojoMap {
       button.hidden = count === 0;
       button.textContent = String(count);
       button.ariaLabel = `${municipality}: ${count} ${count === 1 ? 'dojo' : 'dojos'}`;
-      button.ariaPressed = String(this.municipality() === municipality);
+      button.ariaPressed = String(this.municipality().includes(municipality));
     }
   }
 }
