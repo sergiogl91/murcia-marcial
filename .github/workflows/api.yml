@@ -1,0 +1,45 @@
+name: Probar la API
+
+on:
+  push:
+    branches: [main]
+    # Los tests comparan la API con los dojos de la web: también cuentan los cambios en ese archivo.
+    paths: ['api/**', 'public/data/dojos.json', '.github/workflows/api.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    services:
+      # Base de datos temporal: nace vacía y desaparece al terminar. Por eso no lleva contraseña.
+      db:
+        image: postgres:16.15-alpine3.24
+        env:
+          POSTGRES_USER: murcia
+          POSTGRES_DB: murcia_marcial
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U murcia -d murcia_marcial"
+          --health-interval 2s
+          --health-retries 15
+    env:
+      DATABASE_URL: postgres://murcia@localhost:5432/murcia_marcial
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run db:migrate
+      - run: npm run db:seed
+      - run: npm run test:db
