@@ -3,6 +3,8 @@ name: Publicar en GitHub Pages
 on:
   push:
     branches: [main]
+    # La API se publica en Render: sus cambios no necesitan volver a publicar la web.
+    paths-ignore: ['api/**']
 
 permissions:
   contents: read

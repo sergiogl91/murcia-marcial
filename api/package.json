@@ -23,7 +23,8 @@
     "db:generate": "npm run build && npm run typeorm -- migration:generate",
     "db:migrate": "npm run build && npm run typeorm -- migration:run",
     "db:seed": "npm run build && node --env-file-if-exists=.env dist/database/seed.js",
-    "test:db": "vitest run --config vitest.config.db.ts"
+    "test:db": "vitest run --config vitest.config.db.ts",
+    "neon:setup": "npm run build && node --env-file=.env.neon node_modules/typeorm/cli.js -d dist/database/data-source.js migration:run && node --env-file=.env.neon dist/database/seed.js"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
@@ -53,5 +54,8 @@
     "typescript": "^6.0.2",
     "vite": "^8.0.0",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }
