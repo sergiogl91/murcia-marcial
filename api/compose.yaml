@@ -1,0 +1,22 @@
+name: murcia-marcial
+
+services:
+  db:
+    image: postgres:16.15-alpine3.24
+    environment:
+      POSTGRES_USER: murcia
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Falta DB_PASSWORD en el archivo .env}
+      POSTGRES_DB: murcia_marcial
+    ports:
+      # Solo accesible desde este ordenador. Es el 5433 porque el 5432 suele estar ocupado.
+      - '127.0.0.1:5433:5432'
+    volumes:
+      # Sin esto, los datos se perderían al borrar el contenedor.
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U murcia -d murcia_marcial']
+      interval: 2s
+      retries: 15
+
+volumes:
+  db-data:
