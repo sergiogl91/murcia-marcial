@@ -21,7 +21,9 @@
     "db:stop": "docker compose stop",
     "typeorm": "node --env-file-if-exists=.env node_modules/typeorm/cli.js -d dist/database/data-source.js",
     "db:generate": "npm run build && npm run typeorm -- migration:generate",
-    "db:migrate": "npm run build && npm run typeorm -- migration:run"
+    "db:migrate": "npm run build && npm run typeorm -- migration:run",
+    "db:seed": "npm run build && node --env-file-if-exists=.env dist/database/seed.js",
+    "test:db": "vitest run --config vitest.config.db.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

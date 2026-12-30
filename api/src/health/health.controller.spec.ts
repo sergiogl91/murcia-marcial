@@ -1,23 +1,16 @@
-import { INestApplication, Module } from '@nestjs/common';
+import { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { App } from 'supertest/types.js';
-import { AppModule } from '../app.module.js';
-import { DatabaseModule } from '../database/database.module.js';
-
-// Estos tests no usan datos: así funcionan sin tener la base de datos encendida.
-@Module({})
-class NoDatabaseModule {}
+import { HealthController } from './health.controller.js';
 
 describe('GET /health', () => {
   let app: INestApplication<App>;
 
   beforeEach(async () => {
-    // Se monta la app entera para probar también que el módulo registra el controlador.
-    const testingModule = await Test.createTestingModule({ imports: [AppModule] })
-      .overrideModule(DatabaseModule)
-      .useModule(NoDatabaseModule)
-      .compile();
+    const testingModule = await Test.createTestingModule({
+      controllers: [HealthController],
+    }).compile();
     app = testingModule.createNestApplication();
     await app.init();
   });

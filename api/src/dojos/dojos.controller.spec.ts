@@ -3,7 +3,7 @@ import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { App } from 'supertest/types.js';
 import type { Dojo } from './dojo.js';
-import { DojosModule } from './dojos.module.js';
+import { DojosController } from './dojos.controller.js';
 import { DojosService } from './dojos.service.js';
 
 const dojo: Dojo = {
@@ -18,14 +18,19 @@ describe('/dojos', () => {
   let app: INestApplication<App>;
 
   beforeEach(async () => {
-    // Con un servicio falso, el test no depende de los dojos que haya en el archivo.
-    const testingModule = await Test.createTestingModule({ imports: [DojosModule] })
-      .overrideProvider(DojosService)
-      .useValue({
-        findAll: () => [dojo],
-        findOne: (id: string) => (id === dojo.id ? dojo : undefined),
-      })
-      .compile();
+    // Con un servicio falso, el test no necesita la base de datos.
+    const testingModule = await Test.createTestingModule({
+      controllers: [DojosController],
+      providers: [
+        {
+          provide: DojosService,
+          useValue: {
+            findAll: () => Promise.resolve([dojo]),
+            findOne: (id: string) => Promise.resolve(id === dojo.id ? dojo : null),
+          },
+        },
+      ],
+    }).compile();
     app = testingModule.createNestApplication();
     await app.init();
   });

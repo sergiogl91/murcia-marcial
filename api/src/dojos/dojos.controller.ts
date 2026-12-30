@@ -17,7 +17,7 @@ export class DojosController {
   @Get()
   @ApiOperation({ summary: 'Lista todos los dojos' })
   @ApiOkResponse({ type: [Dojo] })
-  findAll(): Dojo[] {
+  findAll(): Promise<Dojo[]> {
     return this.dojosService.findAll();
   }
 
@@ -26,8 +26,8 @@ export class DojosController {
   @ApiParam({ name: 'id', example: 'grulla-gris' })
   @ApiOkResponse({ type: Dojo })
   @ApiNotFoundResponse({ description: 'No existe ningún dojo con ese identificador' })
-  findOne(@Param('id') id: string): Dojo {
-    const dojo = this.dojosService.findOne(id);
+  async findOne(@Param('id') id: string): Promise<Dojo> {
+    const dojo = await this.dojosService.findOne(id);
     if (!dojo) {
       throw new NotFoundException('No existe ningún dojo con ese identificador');
     }

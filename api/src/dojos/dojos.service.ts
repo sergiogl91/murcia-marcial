@@ -1,20 +1,25 @@
 import { Injectable } from '@nestjs/common';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import type { Dojo } from './dojo.js';
-
-// Es el mismo archivo que usa la web, para no mantener los dojos en dos sitios.
-const DOJOS_FILE = join(import.meta.dirname, '../../../public/data/dojos.json');
+import { InjectRepository } from '@nestjs/typeorm';
+import type { Repository } from 'typeorm';
+import { Dojo } from './dojo.js';
 
 @Injectable()
 export class DojosService {
-  private readonly dojos = JSON.parse(readFileSync(DOJOS_FILE, 'utf8')) as Dojo[];
+  constructor(@InjectRepository(Dojo) private readonly dojosRepository: Repository<Dojo>) {}
 
-  findAll(): Dojo[] {
-    return this.dojos;
+  findAll(): Promise<Dojo[]> {
+    return this.dojosRepository.find({
+      relations: { classes: true },
+      // Sin un orden explícito, PostgreSQL puede devolver las filas en cualquiera.
+      order: { name: 'ASC', classes: { id: 'ASC' } },
+    });
   }
 
-  findOne(id: string): Dojo | undefined {
-    return this.dojos.find((dojo) => dojo.id === id);
+  findOne(id: string): Promise<Dojo | null> {
+    return this.dojosRepository.findOne({
+      where: { id },
+      relations: { classes: true },
+      order: { classes: { id: 'ASC' } },
+    });
   }
 }

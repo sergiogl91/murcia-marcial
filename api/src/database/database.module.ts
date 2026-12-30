@@ -11,6 +11,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
         type: 'postgres' as const,
         // Lleva la contraseña dentro: por eso viene del entorno y no está en el código.
         url: config.getOrThrow<string>('DATABASE_URL'),
+        autoLoadEntities: true,
         // Que TypeORM no cambie las tablas por su cuenta: podría borrar datos.
         synchronize: false,
         verboseRetryLog: true,

@@ -20,6 +20,7 @@ const withoutSeconds = {
 // documentación y TypeORM necesitan leer los campos con la API ya en marcha.
 @Entity('dojo_classes')
 export class DojoClass {
+  @ApiProperty({ example: 1 })
   @PrimaryGeneratedColumn('identity')
   id: number;
 
@@ -77,6 +78,6 @@ export class Dojo {
   description: string;
 
   @ApiProperty({ type: [DojoClass] })
-  @OneToMany(() => DojoClass, (dojoClass) => dojoClass.dojo)
+  @OneToMany(() => DojoClass, (dojoClass) => dojoClass.dojo, { cascade: ['insert'] })
   classes: DojoClass[];
 }
